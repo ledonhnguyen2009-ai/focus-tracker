@@ -267,9 +267,156 @@ label input{width:100%;margin-top:8px}
  #notice span+span:before{display:none}
  #notice span:nth-child(3){flex-basis:100%;color:var(--accent)}
 }
+/* The private photo and the live crop preview share object positioning. */
+#backdrop{position:fixed;inset:0;z-index:-1;pointer-events:none;background:#101528;overflow:hidden}
+#wallImage,#miniPhoto,#miniArt{display:block;position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+#backdrop:after,.photoOn #wallFrame:after{content:'';position:absolute;inset:0;background:linear-gradient(#080e2a70,transparent 37%,transparent 64%,#080d254d),rgba(6,10,27,var(--dim))}
+.photoOn #time,.photoOn #miniTime,.photoOn .brand,.photoOn #now{text-shadow:0 2px 20px #0413285e}
+.photoOn nav button,.photoOn #city{color:#fafbff;text-shadow:0 1px 7px #06101d77}
+.photoOn header nav .current{color:var(--accent)}
+.photoOn .tools .icon,.photoOn #choices button{background-color:#10183178;backdrop-filter:blur(8px)}
+.photoOn #choices .chosen{background-color:#3025399c}
+#time,#now,#miniTime,.fontEverywhere header,.fontEverywhere main{font-family:var(--digits)}
+.fontEverywhere #clock .pill button{padding-inline:clamp(8px,2.6vw,24px)}
+.fontEverywhere #time{line-height:1.16}
+.fontEverywhere .dock strong{min-width:0}
+#now{line-height:1.3}
+dialog:has(#studio){width:min(930px,95vw);max-height:95dvh;overflow:hidden;padding:20px 24px 18px}
+dialog:has(#studio) .title{margin-bottom:14px}
+#studio{height:min(566px,95dvh - 171px);min-height:0;display:grid;grid-template-columns:minmax(0,.89fr) minmax(0,1.11fr);grid-template-rows:auto minmax(0,1fr);column-gap:24px}
+#studio button,#studio summary{touch-action:manipulation}
+.studioPreview{min-height:0;min-width:0;grid-row:1/3;background:#0d12274f;border:1px solid #ffffff10;border-radius:20px;padding:14px;overflow:auto;scrollbar-width:thin}
+.previewWrap{width:100%;display:flex;align-items:center;justify-content:center}
+#wallFrame{position:relative;isolation:isolate;overflow:hidden;aspect-ratio:var(--ratio);width:min(100%,calc(232px * var(--ratio)));border-radius:12px;user-select:none;container-type:inline-size;-webkit-user-select:none;background:#161e3d}
+#wallFrame.canMove{cursor:grab;touch-action:none}
+#wallFrame.canMove:active{cursor:grabbing}
+#wallFrame:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.miniFace{display:flex;flex-direction:column;align-items:center;justify-content:center;position:absolute;inset:0;z-index:1;color:var(--ink);pointer-events:none}
+#miniTime{font-size:min(12.5cqw,calc(22cqw / var(--ratio)));font-weight:500;letter-spacing:-.02em;line-height:1.3;font-variant-numeric:tabular-nums}
+#miniTime b{font-size:.8em;color:var(--accent);padding-inline:.03em;font-weight:500}
+.light #miniTime b{color:#77522e}
+#miniSubject{font-size:clamp(7px,3.5cqw,13px);border-radius:50px;max-width:90%;padding:1.4cqw 4cqw;background:#12193699;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;color:#fff;border:1px solid #ffffff25;margin-top:3cqw}
+#adjustment{min-width:0}
+#studio h3,.wallName{margin:19px 0 10px;font-size:.94rem;font-weight:500}
+.wallName{display:flex;align-items:center;justify-content:space-between;gap:6px}
+.wallName strong{font-weight:600;font-size:1.03rem}
+.wallName h3{margin:0!important}
+#nextWall{border:var(--edge);padding:6px 11px;border-radius:12px;color:var(--accent)}
+#studio .row{margin:11px 0;font-size:.875rem;gap:6px}
+#studio select{padding:8px 28px 8px 10px;max-width:60%;font-size:.85rem}
+#studio .muted{margin:7px 0;font-size:.8rem}
+#studio .muted:empty{display:none}
+#studio .muted a,#studio #contrast,#removePhoto{color:var(--accent)}
+#removePhoto{font-size:.8rem}
+#studio .tweak{display:grid;grid-template-columns:78px minmax(0,1fr) 44px;align-items:center;gap:8px;margin:12px 0;font-size:.84rem}
+.tweak input{accent-color:var(--accent);border:none;background:none;padding:0;height:24px;cursor:pointer;margin:0}
+.tweak output{text-align:right;color:var(--soft);font-size:.8rem}
+#studioTabs{display:flex;background:#0d122881;border-radius:14px;gap:3px;padding:4px;margin:0 8px 12px 0}
+#studioTabs button{flex:1;color:var(--soft);font-size:.91rem;height:38px;gap:7px}
+#studioTabs b{font-size:1.04rem;font-family:Georgia,serif}
+#studioTabs .chosen{background:#303751;color:var(--accent);box-shadow:0 2px 5px #070d222e}
+#studioScroll{overflow:auto;min-width:0;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:#646883 transparent;padding:2px 9px 5px 3px}
+#pickFiles{width:100%;border:1px dashed #9d9fc082;border-radius:15px;min-height:74px;color:var(--accent);background:#fff8ee05;font-size:.92rem;line-height:1.5;padding:10px;gap:14px;text-align:left}
+#pickFiles small{font-size:.75rem;color:var(--soft);display:block;margin-top:2px;font-weight:400}
+#pickFiles.drag,#pickFiles:hover{background:#ffffff10;border-color:var(--accent)}
+.wallGrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.wallChoice{aspect-ratio:5/3;overflow:hidden;position:relative;color:white;align-items:end;font-size:.76rem;background:#212945}
+#suggested .wallChoice{background-image:url("wallpapers/grid.webp");background-repeat:no-repeat;background-size:300% 300%}
+.wallChoice img{position:absolute;width:100%;height:100%;object-fit:cover;inset:0}
+.wallChoice span{display:block;position:absolute;inset:auto 0 0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;padding:18px 4px 7px;background:linear-gradient(transparent,#050a22c4);text-shadow:0 1px 5px #000}
+.wallChoice.chosen,.wallChoice:hover{outline:2px solid var(--accent);outline-offset:1px}
+.wallChoice.chosen:after,#fontGrid .chosen:after{content:"✓";color:#181c36;background:var(--accent);position:absolute;top:6px;right:6px;width:19px;height:19px;border-radius:20px;display:grid;place-items:center;font-size:.77rem;font-weight:bold}
+#studio .colorLine{background:#ffffff06;border:var(--edge);border-radius:13px;padding:7px 14px;margin:14px 0}
+#studio #fontPanel .colorLine{margin-top:0}
+.colorLine input{width:54px;height:30px;border:none;padding:0;background:transparent;cursor:pointer;margin:0}
+.colorLine input::-webkit-color-swatch{border:var(--edge);border-radius:7px}
+#allText{width:19px;height:19px;flex-shrink:0;margin:0;accent-color:var(--accent)}
+#studio .useFont{margin:18px 3px;cursor:pointer}
+.swatches{display:flex;justify-content:space-between;margin:0 3px}
+.swatches button{width:clamp(20px,6.3vw,31px);aspect-ratio:1;border:var(--edge);border-radius:50%}
+.swatches button:hover,.swatches .chosen{outline:2px solid var(--accent);outline-offset:2px}
+#fontGrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+#fontGrid button{position:relative;flex-direction:column;align-items:start;gap:5px;border:1px solid #ffffff21;background:#ffffff04;padding:13px;min-width:0}
+#fontGrid button:hover{background:#ffffff0a}
+#fontGrid .chosen{border-color:var(--accent);background:#ffd6b50c}
+#fontGrid span{font-size:.77rem;color:var(--soft)}
+#fontGrid .chosen span{color:var(--accent)}
+#fontGrid strong{font:500 1.8rem/1.25 var(--sample)}
+#fontGrid small{font:500 .91rem/1.3 var(--sample);color:#dddfe9}
+.studioActions{border-top:1px solid #ffffff17;margin-top:14px;padding-top:13px;justify-content:space-between}
+.studioActions button{padding:10px 22px;font-size:.92rem}
+@media(max-width:760px){
+ dialog:has(#studio){width:min(510px,96vw);padding:13px 14px}
+ dialog:has(#studio) .title{margin:-4px 0 6px}
+ #studio{height:calc(94dvh - 132px);grid-template-columns:100%;grid-template-rows:auto auto minmax(0,1fr);row-gap:10px}
+ .studioPreview{grid-row:1;display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;padding:9px 12px;gap:12px;border-radius:14px;max-height:32dvh}
+ .previewWrap{width:clamp(76px,23vw,124px)}
+ #wallFrame{width:min(100%,calc(152px * var(--ratio)));border-radius:8px}
+ .wallName{margin:0}
+ .wallName strong{font-size:.85rem}
+ #nextWall{padding:3px 8px}
+ #studio #rotationHint,#studio #cropHint{display:none}
+ #studio .row,#studio .tweak{font-size:.77rem;margin:6px 0 0}
+ #studio .tweak{grid-template-columns:65px minmax(0,1fr) 35px;gap:4px}
+ .tweak output{font-size:.72rem}
+ .tweak input{height:20px}
+ #studio select{font-size:.75rem;padding:5px 21px 5px 7px;border-radius:9px;background-position:right 5px center}
+ #studioTabs{margin:0}
+ #studioTabs button{height:32px;font-size:.84rem}
+ #studioScroll{padding:3px 4px 12px}
+ #pickFiles{gap:9px;font-size:.84rem;min-height:66px}
+ #pickFiles small{font-size:.7rem}
+ .wallGrid{gap:8px}
+ .wallChoice{font-size:.68rem;border-radius:9px}
+ .wallChoice span{padding-bottom:4px}
+ #studio h3{font-size:.9rem;margin:14px 0 9px}
+ #fontGrid button{padding:10px 9px}
+ #fontGrid strong{font-size:1.55rem}
+ #fontGrid span{font-size:.72rem}
+ #fontGrid small{font-size:.83rem}
+ #fontGrid .chosen:after{width:16px;height:16px;top:7px;right:5px;font-size:.65rem}
+ .studioActions{margin-top:9px;padding-top:10px}
+ .studioActions button{font-size:.87rem;padding:9px 18px}
+ .fontEverywhere #camera{gap:2px}
+ .fontEverywhere #choices button{padding:0 7px;font-size:.78rem}
+ .fontEverywhere .dock small{font-size:.71rem}
+ .fontEverywhere nav{gap:12px}
+ .fontEverywhere nav button{font-size:.81rem}
+ .fontEverywhere .brand{font-size:1rem}
+ .fontEverywhere #modes button{font-size:.81rem}
+}
+@media(max-height:600px){
+ dialog:has(#studio){overflow:auto}
+ #studio{min-height:415px}
+ .studioPreview{max-height:unset}
+}
+@media(max-width:355px){
+ .studioPreview{padding-inline:6px;gap:6px}
+ .previewWrap{width:62px}
+ #fontGrid span{font-size:.65rem}
+ #fontGrid strong{font-size:1.35rem}
+ #studio .tweak{grid-template-columns:59px minmax(0,1fr) 32px}
+ .fontEverywhere #choices button{padding-inline:4px;font-size:.72rem}
+ .fontEverywhere #modes button{padding-inline:7px}
+ .fontEverywhere .brand{font-size:.87rem}
+ .wallGrid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+#studio #fontPanel .useFont{margin:16px 3px}
+#studio #fontPanel .colorLine{margin-bottom:14px}
+#studio .wallChoice:focus-visible{outline-offset:1px}
+#studio #pickFiles:focus-visible{outline-offset:-2px}
+#studio #fontGrid button:focus-visible{outline-offset:-1px}
+#studio #mineSection .wallName{margin:16px 0 10px}
+@media(max-width:760px){
+ #miniTime{font-size:min(17cqw,calc(22cqw / var(--ratio)))}
+ #studio #cropHint{margin:3px 0;display:block;font-size:.73rem}
+ #studio #fontPanel .useFont{margin:13px 3px}
+ #studio #contrast{font-size:.73rem}
+}
 </style>
 </head>
 <body>
+<div id="backdrop" hidden aria-hidden="true"><img alt="" id="wallImage"></div>
 <canvas id="scene" aria-hidden="true"></canvas>
 <header>
  <div class="brand"><svg width="36" height="36" viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="3.6" stroke-linecap="round"><path d="M31 13A14 14 0 1 1 23 5M18 11a7 7 0 1 0 7 7M18 18 31 5"/></svg>Focus Tracker</div>
@@ -579,6 +726,8 @@ function sleepHint(){
 'use strict'
 const $=id=>document.getElementById(id)
 const paths={
+ photo:'M5 3h14q2 0 2 2v14q0 2-2 2H5q-2 0-2-2V5q0-2 2-2ZM3 17l5-5 4 4 4-5 5 6M9 8a1.25 1.25 0 1 1-2.5 0A1.25 1.25 0 1 1 9 8',
+ next:'M4 12h15m-6-6 6 6-6 6',upload:'M12 16V3m-5 5 5-5 5 5M3 15v4q0 2 2 2h14q2 0 2-2v-4',
  palette:'M12 2a10 10 0 1 0 0 20h1a2 2 0 0 0 1.7-3c-1-2.1-.6-4 2.4-4H19c2.1 0 3-1.3 3-3.4C22 6.5 17.7 2 12 2ZM7 10a.65.65 0 1 0 0 .01M10 6.8a.65.65 0 1 0 0 .01M15 7a.65.65 0 1 0 0 .01M6.7 14.5a.65.65 0 1 0 0 .01',
  timer:'M10 2h4M12 5a8.5 8.5 0 1 0 .01 0M12 9v5l3 1M18 7l2-2',
  clock:'M12 2a10 10 0 1 0 .01 0M12 6v6l4 2',
@@ -720,48 +869,401 @@ function luminance(hex){
  const [r,g,b]=hex.slice(1).match(/../g).map(v=>{const x=parseInt(v,16)/255;return x<=.04045?x/12.92:((x+.055)/1.055)**2.4})
  return .2126*r+.7152*g+.0722*b
 }
-function applyLook(){
+// Wallpaper sources (https://unsplash.com/license)
+// stars  https://images.unsplash.com/photo-1519681393784-d120267933ba
+// chalet  https://images.unsplash.com/photo-1470770841072-f978cf4d019e
+// beach  https://images.unsplash.com/photo-1507525428034-b723cf961d3e
+// city  https://images.unsplash.com/photo-1519501025264-65ba15a82390
+// woods  https://images.unsplash.com/photo-1441974231531-c6227db76b6e
+// valley  https://images.unsplash.com/photo-1470071459604-3b5ec3a7fe05
+// ocean  https://images.unsplash.com/photo-1518837695005-2083093ee35b
+// sunrise  https://images.unsplash.com/photo-1470252649378-9c29740c9fa8
+// nebula  https://images.unsplash.com/photo-1462331940025-496dfbfc7564
+// Built-in photos are served from this site. Personal photos are stored
+// as local Blobs, never in settings, backups, requests or source control.
+const wallpapers={stars:'Dải Ngân Hà',chalet:'Nhà bên hồ',beach:'Biển sớm',city:'Phố lên đèn',woods:'Nắng xuyên rừng',valley:'Thung lũng',ocean:'Sóng xanh',sunrise:'Bình minh',nebula:'Tinh vân'}
+const localPhotos=new Map()
+const photoURL=id=>localPhotos.get(id)||(Object.hasOwn(wallpapers,id)?'wallpapers/'+id+'.webp':'')
+const fontList={
+ default:'Be Vietnam Pro',round:'Nunito',literary:'Lora',digital:'Chakra Petch',
+ mono:'JetBrains Mono',slim:'Saira Condensed',classic:'Playfair Display',soft:'Quicksand'
+}
+function loadFonts(){
+ if($('studioFonts'))return
+ const link=document.createElement('link')
+ link.rel='stylesheet';link.id='studioFonts'
+ link.href='https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500&family=JetBrains+Mono:wght@500&family=Lora:wght@500&family=Nunito:wght@600&family=Playfair+Display:wght@500&family=Quicksand:wght@600&family=Saira+Condensed:wght@500&display=swap'
+ document.head.append(link)
+}
+const family=key=>'"'+(fontList[key]||fontList.default)+'","Be Vietnam Pro",Arial,sans-serif'
+let albumDB
+async function photosDB(){
+ if(!albumDB)albumDB=new Promise((resolve,reject)=>{
+   const request=indexedDB.open('focus-wallpapers',1)
+   request.onupgradeneeded=()=>request.result.createObjectStore('photos',{keyPath:'id'})
+   request.onerror=()=>reject(request.error)
+   request.onsuccess=()=>resolve(request.result)
+ })
+ return albumDB
+}
+async function albumOp(method,arg){
+ const db=await photosDB()
+ return new Promise((resolve,reject)=>{
+   const tx=db.transaction('photos',method==='getAll'?'readonly':'readwrite')
+   const store=tx.objectStore('photos')
+   const q=method==='getAll'?store.getAll():store[method](arg)
+   tx.oncomplete=()=>resolve(q.result)
+   tx.onabort=()=>reject(tx.error)
+ })
+}
+let albumError=false
+const albumReady=(async()=>{
+ try{
+   const stored=await albumOp('getAll')
+   for(const {id,blob} of stored)localPhotos.set(id,URL.createObjectURL(blob))
+ }catch{albumError=true}
+})()
+async function resizeUpload(file){
+ if(!/^image\/(jpeg|png|webp|avif|heic|heif|gif|bmp)$/i.test(file.type))throw Error('format')
+ const temp=URL.createObjectURL(file)
+ try{
+   const image=new Image();image.src=temp;await image.decode()
+   const canvas=document.createElement('canvas')
+   const scale=Math.min(1,2560/Math.max(image.naturalWidth,image.naturalHeight))
+   canvas.width=Math.max(1,Math.round(image.naturalWidth*scale))
+   canvas.height=Math.max(1,Math.round(image.naturalHeight*scale))
+   const ctx=canvas.getContext('2d')
+   ctx.fillStyle='#101528';ctx.fillRect(0,0,canvas.width,canvas.height)
+   ctx.drawImage(image,0,0,canvas.width,canvas.height)
+   const blob=await new Promise(resolve=>canvas.toBlob(resolve,'image/webp',.91))
+   canvas.width=canvas.height=0
+   if(!blob)throw Error('format')
+   return blob
+ }finally{URL.revokeObjectURL(temp)}
+}
+const bound=(v,min,max)=>Math.min(max,Math.max(min,v))
+function currentPose(){
+ return cfg.poses?.[cfg.wall]||{x:50,y:50,zoom:100}
+}
+function crop(img){
+ const p=currentPose()
+ img.style.objectFit=cfg.fit==='contain'?'contain':'cover'
+ img.style.objectPosition=img.style.transformOrigin=p.x+'% '+p.y+'%'
+ img.style.transform='scale('+(cfg.fit==='contain'?1:p.zoom/100)+')'
+}
+function showPhoto(img,url){
+ if(url&&img.getAttribute('src')!==url)img.src=url
+ if(!url)img.removeAttribute('src')
+ img.hidden=!url
+ if(url)crop(img)
+}
+function styleValues(){
  const [,ink,accent,base,filter]=looks[cfg.look]||looks.lake
+ const url=photoURL(cfg.wall)
+ return {
+   url,filter,accent,color:cfg.ink||(url?'#fff9f3':ink),bg:url?'#101528':cfg.bg||base,
+   flat:!url&&(!!cfg.bg||['ink','paper'].includes(cfg.look))
+ }
+}
+function applyLook(){
+ const {url,filter,accent,color,bg,flat}=styleValues()
  const root=document.documentElement,canvas=$('scene')
- const color=cfg.ink||ink,bg=cfg.bg||base,flat=!!cfg.bg||['ink','paper'].includes(cfg.look)
+ if(cfg.font&&cfg.font!=='default')loadFonts()
+ root.style.setProperty('--digits',family(cfg.font))
  root.style.setProperty('--ink',color)
  root.style.setProperty('--accent',accent)
+ root.style.setProperty('--dim',(cfg.dim??33)/100)
  root.style.backgroundColor=bg
  document.querySelector('meta[name=theme-color]').content=bg
  root.classList.toggle('light',flat&&luminance(bg)>.35)
  root.classList.toggle('darkInk',luminance(color)<.37)
+ root.classList.toggle('photoOn',!!url)
+ root.classList.toggle('fontEverywhere',!!cfg.allText)
  canvas.style.filter=filter
- canvas.style.visibility=flat?'hidden':'visible'
+ canvas.style.visibility=flat||url?'hidden':'visible'
+ $('backdrop').hidden=!url
+ showPhoto($('wallImage'),url)
+}
+function choosePhoto(id){
+ if(!photoURL(id))return
+ cfg.wall=id;cfg.bg=''
+ if(!cfg.poses)cfg.poses={}
+ applyLook();save()
+}
+let rotateHandle
+function nextWall(){
+ const sources=localPhotos.size>1?[...localPhotos.keys()]:[...localPhotos.keys(),...Object.keys(wallpapers)]
+ choosePhoto(sources[(sources.indexOf(cfg.wall)+1)%sources.length])
+}
+function scheduleWalls(){
+ clearInterval(rotateHandle)
+ if(cfg.rotate)rotateHandle=setInterval(()=>{
+   if(!document.hidden&&!(dialog.open&&$('studio')))nextWall()
+ },cfg.rotate*60000)
+}
+function restoreAppearance(){
+ applyLook()
+ albumReady.then(()=>{
+   if(cfg.wall&&localPhotos.has(cfg.wall))applyLook()
+   scheduleWalls()
+ })
+}
+$('wallImage').onerror=()=>{
+ if(!cfg.wall)return
+ cfg.wall='';applyLook();save()
+ const msg='Không tải được ảnh. Đã trở về nền mặc định của giao diện.'
+ if(dialog.open&&$('studio')){$('photoNote').textContent=msg;refreshStudio()}
+ else toast(msg)
+}
+function previewClock(){
+ const digits=$('miniTime')
+ if(!dialog.open||!digits)return
+ const t=$('time').getAttribute('aria-label')
+ if(digits.dataset.value===t)return
+ digits.dataset.value=t
+ digits.innerHTML=t.split(':').join('<b>:</b>')
+}
+function updatePreview(){
+ if(!dialog.open||!$('studio'))return
+ const {url,bg,flat,filter}=styleValues()
+ const frame=$('wallFrame'),mini=$('miniArt')
+ const ratio=innerWidth/innerHeight
+ frame.style.setProperty('--ratio',ratio)
+ frame.style.backgroundColor=bg
+ mini.hidden=!!url||flat
+ if(!mini.hidden){
+   mini.getContext('2d').drawImage($('scene'),0,0,mini.width,mini.height)
+   mini.style.filter=filter
+ }
+ showPhoto($('miniPhoto'),url)
+ const canMove=!!url&&cfg.fit!=='contain'
+ frame.classList.toggle('canMove',canMove)
+ frame.tabIndex=canMove?0:-1
+ $('cropHint').hidden=!canMove
+ $('adjust').hidden=!url
+ $('previewName').textContent=wallpapers[cfg.wall]||(url?'Ảnh của tôi':cfg.bg?'Nền trơn':looks[cfg.look][0])
+ $('miniSubject').textContent=run?.subject||cfg.subject
+ previewClock()
+}
+function refreshStudio(){
+ if(!dialog.open||!$('studio'))return
+ const {bg,color,url}=styleValues()
+ for(const b of content.querySelectorAll('[data-col]'))select(b,b.dataset.col===color)
+ $('bg').value=bg;$('ink').value=color
+ $('fit').value=cfg.fit||'cover'
+ $('rotate').value=cfg.rotate||0
+ $('allText').checked=!!cfg.allText
+ $('zoom').value=currentPose().zoom
+ $('zoom').disabled=cfg.fit==='contain'
+ $('dim').value=cfg.dim??33
+ $('dimValue').textContent=$('dim').value+'%'
+ $('zoomValue').textContent=cfg.fit==='contain'?'—':$('zoom').value+'%'
+ for(const b of content.querySelectorAll('button[data-look]'))select(b,!cfg.wall&&!cfg.bg&&b.dataset.look===cfg.look)
+ for(const b of content.querySelectorAll('button[data-wall]'))select(b,b.dataset.wall===cfg.wall)
+ for(const b of content.querySelectorAll('button[data-font]'))select(b,b.dataset.font===(cfg.font||'default'))
+ const a=luminance(bg),b=luminance(color)
+ $('contrast').textContent=!url&&(Math.max(a,b)+.05)/(Math.min(a,b)+.05)<3?'Màu chữ và nền gần nhau, hãy chọn màu dễ đọc hơn.':''
+ $('removePhoto').hidden=!localPhotos.has(cfg.wall)
+ $('rotationHint').textContent=localPhotos.size>1?'Luân phiên các ảnh của cậu.':'Luân phiên ảnh của cậu và ảnh gợi ý.'
+ updatePreview()
+}
+function changeDesign(){
+ applyLook();refreshStudio();save()
+}
+function movePhoto(){
+ const frame=$('wallFrame'),img=$('miniPhoto')
+ let drag
+ function setPosition(x,y){
+   cfg.poses??={}
+   cfg.poses[cfg.wall]={...currentPose(),x:bound(x,0,100),y:bound(y,0,100)}
+   crop(img);crop($('wallImage'))
+ }
+ frame.onpointerdown=e=>{
+   if(!frame.classList.contains('canMove')||!img.naturalWidth)return
+   const scale=Math.max(frame.clientWidth/img.naturalWidth,frame.clientHeight/img.naturalHeight)*currentPose().zoom/100
+   drag={pose:currentPose(),x:e.clientX,y:e.clientY,dx:img.naturalWidth*scale-frame.clientWidth,dy:img.naturalHeight*scale-frame.clientHeight}
+   frame.setPointerCapture(e.pointerId)
+ }
+ frame.onpointermove=e=>{
+   if(!drag)return
+   const {pose,x,y,dx,dy}=drag
+   setPosition(dx>1?pose.x-(e.clientX-x)*100/dx:pose.x,dy>1?pose.y-(e.clientY-y)*100/dy:pose.y)
+ }
+ frame.onlostpointercapture=()=>{if(drag){save();drag=null}}
+ frame.onkeydown=e=>{
+   if(!frame.classList.contains('canMove')||!e.key.startsWith('Arrow'))return
+   e.preventDefault()
+   const {x,y}=currentPose()
+   setPosition(x+({ArrowLeft:-4,ArrowRight:4}[e.key]||0),y+({ArrowUp:-4,ArrowDown:4}[e.key]||0));save()
+ }
+}
+function fillMine(){
+ if(!$('mine'))return
+ $('mine').replaceChildren()
+ $('mineSection').hidden=!localPhotos.size
+ $('removePhoto').hidden=!localPhotos.has(cfg.wall)
+ let i=0
+ for(const [id,url] of localPhotos){
+   const btn=document.createElement('button')
+   btn.className='wallChoice';btn.dataset.wall=id
+   btn.innerHTML='<img alt="" loading="lazy"><span>Ảnh '+(++i)+'</span>'
+   btn.querySelector('img').src=url
+   btn.onclick=()=>{choosePhoto(id);refreshStudio();scheduleWalls()}
+   $('mine').append(btn)
+ }
+}
+let addingPhotos=false
+async function importPhotos(files){
+ if(addingPhotos||!files.length)return
+ const state=$('photoNote'),panel=$('studio')
+ const say=t=>{if(dialog.open&&$('studio')===panel)state.textContent=t;else toast(t)}
+ addingPhotos=true
+ let selected='',error='',count=0
+ try{
+   await albumReady
+   if(albumError){say('Trình duyệt đang chặn lưu ảnh. Hãy cho phép lưu dữ liệu trang web.');return}
+   state.textContent='Đang chuẩn bị ảnh…'
+   for(const file of files){
+     if(localPhotos.size>=12){error='Đã đủ 12 ảnh. Xóa bớt ảnh trong bộ sưu tập để thêm ảnh mới.';break}
+     let blob
+     try{blob=await resizeUpload(file)}
+     catch{error='Có ảnh không đọc được. Hãy thử JPG, PNG hoặc WebP.';continue}
+     const id='local-'+Date.now()+'-'+Math.random().toString(36).slice(2)
+     try{await albumOp('put',{id,blob})}
+     catch{error='Không lưu được ảnh. Hãy kiểm tra dung lượng trình duyệt.';break}
+     localPhotos.set(id,URL.createObjectURL(blob))
+     if(!selected)selected=id
+     count++
+   }
+   if(selected){
+     if(panel===$('studio'))choosePhoto(selected)
+     if(dialog.open&&$('studio')){fillMine();refreshStudio();scheduleWalls()}
+   }
+   say([count?'Đã lưu '+count+' ảnh trên thiết bị này.':'',error].join(' ').trim())
+ }finally{addingPhotos=false}
+}
+function setupUploads(){
+ $('pickFiles').onclick=()=>$('photoFiles').click()
+ $('photoFiles').onchange=e=>{const files=Array.from(e.target.files);e.target.value='';importPhotos(files)}
+ const drop=$('pickFiles')
+ drop.ondragover=e=>{e.preventDefault();drop.classList.add('drag')}
+ drop.ondragleave=()=>drop.classList.remove('drag')
+ drop.ondrop=e=>{e.preventDefault();drop.classList.remove('drag');importPhotos(Array.from(e.dataTransfer.files))}
+ $('removePhoto').onclick=async()=>{
+   const id=cfg.wall,url=localPhotos.get(id)
+   if(!url||!confirm('Xóa ảnh khỏi Focus Tracker trên trình duyệt này? Ảnh gốc vẫn ở thiết bị của cậu.'))return
+   try{await albumOp('delete',id)}
+   catch{$('photoNote').textContent='Chưa xóa được ảnh. Thử lại sau.';return}
+   localPhotos.delete(id);URL.revokeObjectURL(url)
+   if(cfg.poses)delete cfg.poses[id]
+   if(cfg.wall===id){cfg.wall='';cfg.rotate=0;scheduleWalls()}
+   fillMine();changeDesign()
+   $('photoNote').textContent='Đã xóa ảnh khỏi bộ sưu tập.'
+ }
+ albumReady.then(()=>{if(dialog.open&&$('studio')){fillMine();refreshStudio()}})
 }
 function appearance(){
+ loadFonts()
  openPanel('Giao diện',`
-  <div class="themes" id="themes"></div>
-  <div class="row colors"><label>Màu nền<input type="color" id="bg" aria-label="Màu nền trơn"></label><label>Màu chữ<input type="color" id="ink" aria-label="Màu chữ đồng hồ"></label></div>
-  <p class="muted" id="contrast"></p>
-  <div class="actions"><button class="secondary" id="defaultLook">Mặc định</button><button id="doneLook" class="primary">Xong</button></div>`)
- function preset(key){cfg.look=key;cfg.bg=cfg.ink='';updateLook();save()}
- function updateLook(){
-   applyLook()
-   const [,ink,,base]=looks[cfg.look]
-   $('bg').value=cfg.bg||base
-   $('ink').value=cfg.ink||ink
-   $('themes').querySelectorAll('button').forEach(b=>select(b,!cfg.bg&&b.dataset.look===cfg.look))
-   const a=luminance(cfg.bg||base),b=luminance(cfg.ink||ink)
-   $('contrast').textContent=(Math.max(a,b)+.05)/(Math.min(a,b)+.05)<3?'Màu chữ gần với nền. Chọn màu tương phản hơn để dễ đọc.':'Chọn màu nền để dùng nền trơn. Màu chữ áp dụng cho đồng hồ, giờ hiện tại và tên ứng dụng.'
+ <div id="studio">
+  <section class="studioPreview" aria-label="Bản xem trước">
+   <div class="previewWrap">
+    <div id="wallFrame" aria-label="Xem trước. Kéo hoặc dùng phím mũi tên để căn ảnh.">
+     <canvas id="miniArt" width="640" height="400"></canvas><img id="miniPhoto" alt="" draggable="false" hidden>
+     <div class="miniFace"><div id="miniTime"></div><span id="miniSubject"></span></div>
+    </div>
+   </div>
+   <div id="adjustment">
+    <div class="wallName"><strong id="previewName"></strong><button id="nextWall" title="Ảnh tiếp theo" aria-label="Ảnh tiếp theo">${icon('next',18)}</button></div>
+    <div id="adjust" hidden>
+     <p id="cropHint" class="muted">Kéo ảnh để căn khung.</p>
+     <label class="row">Khung ảnh<select id="fit"><option value="cover">Lấp đầy</option><option value="contain">Vừa ảnh</option></select></label>
+     <label class="tweak">Thu phóng<input type="range" id="zoom" min="100" max="250" step="5"><output id="zoomValue"></output></label>
+     <label class="tweak">Làm tối<input type="range" id="dim" min="0" max="80"><output id="dimValue"></output></label>
+    </div>
+    <label class="row">Tự đổi ảnh<select id="rotate"><option value="0">Tắt</option><option value="1">1 phút</option><option value="5">5 phút</option><option value="15">15 phút</option><option value="30">30 phút</option><option value="60">1 giờ</option></select></label>
+    <p class="muted" id="rotationHint"></p>
+    <p id="contrast" role="status" class="muted"></p>
+   </div>
+  </section>
+  <div id="studioTabs"><button id="wallTab" aria-controls="wallPanel">${icon('photo',18)}Hình nền</button><button id="fontTab" aria-controls="fontPanel"><b>Aa</b>Phông chữ</button></div>
+  <div id="studioScroll">
+   <section id="wallPanel">
+    <input id="photoFiles" type="file" accept="image/*" multiple hidden>
+    <button id="pickFiles">${icon('upload',23)}<span>Chọn ảnh từ thiết bị<small>Hoặc thả ảnh vào đây · Chỉ lưu trên máy này</small></span></button>
+    <div id="photoNote" class="muted" role="status"></div>
+    <section id="mineSection" hidden><div class="wallName"><h3>Ảnh của tôi</h3><button id="removePhoto" hidden>Xóa ảnh đã chọn</button></div><div class="wallGrid" id="mine"></div></section>
+    <h3>Ảnh gợi ý</h3>
+    <div class="wallGrid" id="suggested"></div>
+    <h3>Giao diện có sẵn</h3><div class="themes" id="themes"></div>
+    <label class="row colorLine">Nền trơn<input type="color" id="bg" aria-label="Màu nền trơn"></label>
+    <p class="muted">Ảnh gợi ý từ <a href="https://unsplash.com/" target="_blank" rel="noopener noreferrer">Unsplash</a>.</p>
+   </section>
+   <section id="fontPanel" hidden>
+    <label class="row colorLine">Màu chữ đồng hồ<input type="color" id="ink" aria-label="Màu chữ đồng hồ"></label>
+    <div class="swatches" id="swatches"></div>
+    <label class="row useFont">Dùng phông cho cả màn hình học<input id="allText" type="checkbox"></label>
+    <div id="fontGrid"></div>
+   </section>
+  </div>
+ </div>
+ <div class="actions studioActions"><button class="secondary" id="defaultLook">Mặc định</button><button id="doneLook" class="primary">Xong</button></div>`,true)
+ function switchTab(font){
+   select($('wallTab'),!font);select($('fontTab'),font)
+   $('wallPanel').hidden=font;$('fontPanel').hidden=!font
+   $('studioScroll').scrollTop=0
+ }
+ $('wallTab').onclick=()=>switchTab(false)
+ $('fontTab').onclick=()=>switchTab(true)
+ switchTab(false)
+ for(const [i,[key,name]] of Object.entries(wallpapers).entries()){
+   const b=document.createElement('button')
+   b.type='button';b.className='wallChoice';b.dataset.wall=key
+   b.style.backgroundPosition=(i%3)*50+'% '+Math.floor(i/3)*50+'%'
+   b.innerHTML='<span>'+name+'</span>'
+   b.onclick=()=>{choosePhoto(key);refreshStudio();scheduleWalls()}
+   $('suggested').append(b)
  }
  for(const [id,[title,ink,,base,filter]] of Object.entries(looks)){
    const btn=document.createElement('button');btn.dataset.look=id
    btn.innerHTML=`<span class="sample" style="background:${base};color:${ink}">${['paper','ink'].includes(id)?'Aa':'<canvas width="216" height="132" class="miniScene" style="filter:'+filter+'"></canvas>'}</span>${title}`
-   btn.querySelector("canvas")?.getContext("2d").drawImage($("scene"),0,0,216,132)
-   btn.onclick=()=>preset(id);$('themes').append(btn)
+   btn.querySelector('canvas')?.getContext('2d').drawImage($('scene'),0,0,216,132)
+   btn.onclick=()=>{Object.assign(cfg,{look:id,wall:'',bg:'',ink:'',rotate:0});scheduleWalls();changeDesign()}
+   $('themes').append(btn)
  }
- for(const k of ['bg','ink']){
-   $(k).oninput=e=>{cfg[k]=e.target.value;updateLook();save()}
+ for(const [key,name] of Object.entries(fontList)){
+   const b=document.createElement('button');b.dataset.font=key
+   b.innerHTML='<span>'+name+'</span><strong>01:25:30</strong><small>Góc học tập</small>'
+   b.style.setProperty('--sample',family(key))
+   b.onclick=()=>{cfg.font=key;changeDesign()}
+   $('fontGrid').append(b)
  }
- $('defaultLook').onclick=()=>preset('lake')
+ for(const col of ['#fff9f3','#ffcfaa','#fbe893','#a4efd6','#b0d9ff','#d4c1ff','#ffbcd6','#242e4b','#111111']){
+   const b=document.createElement('button');b.title=col;b.setAttribute('aria-label','Màu chữ '+col)
+   b.dataset.col=col;b.style.backgroundColor=col;b.onclick=()=>{cfg.ink=col;changeDesign()}
+   $('swatches').append(b)
+ }
+ $('ink').oninput=e=>{cfg.ink=e.target.value;changeDesign()}
+ $('bg').oninput=e=>{cfg.wall='';cfg.bg=e.target.value;cfg.rotate=0;scheduleWalls();changeDesign()}
+ $('allText').onchange=e=>{cfg.allText=e.target.checked;changeDesign()}
+ $('fit').onchange=e=>{cfg.fit=e.target.value;changeDesign()}
+ $('dim').oninput=e=>{cfg.dim=Number(e.target.value);changeDesign()}
+ $('zoom').oninput=e=>{cfg.poses??={};cfg.poses[cfg.wall]={...currentPose(),zoom:Number(e.target.value)};changeDesign()}
+ $('rotate').onchange=e=>{
+   cfg.rotate=Number(e.target.value)
+   if(cfg.rotate&&!cfg.wall)nextWall()
+   scheduleWalls();changeDesign()
+ }
+ $('nextWall').onclick=()=>{nextWall();refreshStudio();scheduleWalls()}
+ $('defaultLook').onclick=()=>{
+   Object.assign(cfg,{look:'lake',bg:'',ink:'',wall:'',dim:33,fit:'cover',font:'default',allText:false,rotate:0,poses:{}})
+   scheduleWalls();changeDesign()
+ }
  $('doneLook').onclick=()=>dialog.close()
- updateLook()
+ setupUploads();movePhoto();refreshStudio()
 }
+let previewResize
+window.addEventListener('resize',()=>{clearTimeout(previewResize);previewResize=setTimeout(updatePreview,220)})
 
 function setSound(){
  $('sound').innerHTML=icon(cfg.sound?'volume':'mute',21)
@@ -818,7 +1320,7 @@ function draw(){
  if(text!==lastTime){
   lastTime=text
   $('time').querySelectorAll('span').forEach((el,i)=>el.innerHTML=[...text.split(':')[i]].map(c=>'<u>'+c+'</u>').join(''))
-  $('time').setAttribute('aria-label',text)
+  $('time').setAttribute('aria-label',text);previewClock()
  }
  const title=run?text+' · '+run.subject+' • Focus Tracker':'Focus Tracker'
  if(document.title!==title)document.title=title
@@ -1267,7 +1769,7 @@ function transfer(){
 
 $('stats').onclick=$('today').onclick=()=>stats()
 $('look').onclick=appearance;$('zone').onclick=zones
-makeZone(cfg.zone);todayTotal();wallClock();applyLook()
+makeZone(cfg.zone);todayTotal();wallClock();restoreAppearance()
 setInterval(wallClock,1000)
 
 if(run){run.paused=true;stamp=Date.now();watch();toast('Đã khôi phục phiên tạm dừng. Bật lại camera nếu cần.')}
