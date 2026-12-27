@@ -493,6 +493,12 @@ dialog:has(#soundPanel) .title{margin-bottom:14px}
  #soundPanel .actions button{font-size:.84rem;padding:10px 18px}
  .bedInfo{gap:9px}
 }
+#toast{pointer-events:none}
+#recovered{display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap;max-width:100%;font-size:.83rem;border:var(--edge);background:#141933e8;border-radius:19px;margin-top:14px;padding:7px 12px}
+#omitGap{color:var(--accent);font-size:.82rem;padding:6px 8px;border:var(--edge)}
+#keepGap{width:26px;height:26px}
+#content .clockPreference select{max-width:56%;font-size:.9rem}
+@media(max-width:480px){#content .clockPreference{align-items:stretch;flex-direction:column;gap:6px}#content .clockPreference select{max-width:none;width:100%}}
 </style>
 </head>
 <body>
@@ -518,6 +524,8 @@ dialog:has(#soundPanel) .title{margin-bottom:14px}
   </div>
   <div id="notice" hidden></div>
   <button id="awake" hidden>Tôi đang thức · Đếm tiếp</button>
+  <div id="recovered" hidden><span id="gapText" role="status"></span><button id="omitGap">Bỏ khoảng này</button>
+    <button id="keepGap" class="icon" data-icon="x" aria-label="Giữ thời gian và đóng"></button></div>
   <div id="controls">
     <button class="round" id="reset" data-icon="reset" aria-label="Đặt lại" title="Đặt lại (R)"></button>
     <button class="primary" id="play" data-icon="play">Bắt đầu</button>
@@ -841,9 +849,9 @@ function toast(msg){$('toast').textContent=msg;$('toast').hidden=false;clearTime
 const prefix='focus.v2.'
 function read(k,f){try{return JSON.parse(localStorage.getItem(prefix+k))??f}catch{return f}}
 function write(k,v){try{localStorage.setItem(prefix+k,JSON.stringify(v))}catch{toast('Không thể lưu trên trình duyệt này. Hãy giữ trang mở.')}}
-const cfg={sound:true,mode:'down',duration:1500,subject:'Tự học',grace:5,speed:3,detection:'desk',zone:'',look:'lake',bg:'',ink:'',sleepSec:15,...read('settings',{})}
+const cfg={countClosed:true,sound:true,mode:'down',duration:1500,subject:'Tự học',grace:5,speed:3,detection:'desk',zone:'',look:'lake',bg:'',ink:'',sleepSec:15,...read('settings',{})}
 const save=()=>write('settings',cfg)
-let run=read('current',null),interval,stamp,checkpoint=0
+let run=null,interval,stamp,checkpoint=0
 let cam='off',found=false,missed=null,showPreview=true,stream,detector,generation=0,scanId,lastFrame,lastFresh
 const pad=v=>String(v).padStart(2,'0')
 const fmt=ms=>{let s=Math.floor(ms/1000);return [Math.floor(s/3600),Math.floor(s/60)%60,s%60].map(pad).join(':')}
@@ -1574,7 +1582,7 @@ function syncBed(active){
 let alertState='',seenDuringRun=false
 function syncAudio(){
  const tracking=!!run&&!run.paused
- const ready=tracking&&cam==='ready'&&!document.hidden
+ const ready=tracking&&cam==='ready'
  if(!ready)seenDuringRun=false
  else if(found)seenDuringRun=true
  const absent=ready&&seenDuringRun&&!found&&missed!==null&&Date.now()>=graceEnd()
@@ -1584,8 +1592,7 @@ function syncAudio(){
    alertState=state
    if(state)playAlert(state)
  }
- const count=tracking&&(cam==='off'||(ready&&!asleep&&((found&&Date.now()<lastFresh+cfg.grace*1000)||Date.now()<graceEnd())))
- syncBed(count)
+ syncBed(timerWindow(Date.now()).counting)
 }
 function stopPreviews(){
  clearTimeout(bedPreviewTimer);previewBed=false
@@ -1928,6 +1935,12 @@ $('settings').onclick=()=>{
   <button class="link" id="soundLink">Âm thanh ${icon('volume')}</button>
   <button class="link" id="zoneLink">Múi giờ ${icon('clock')}</button>
   <button class="link" id="transferLink">Xuất / nhập lịch sử ${icon('bars')}</button>
+  <h3>Đếm giờ</h3>
+  <label class="row clockPreference">Khi đóng hẳn trang<select id="countClosed">
+    <option value="yes">Tiếp tục tính</option><option value="no">Tạm dừng</option>
+  </select></label>
+  <p class="muted">Khi chuyển tab hoặc thu nhỏ cửa sổ, đồng hồ vẫn chạy. AI tiếp tục kiểm tra khi có hình mới. Nếu trình duyệt ngưng gửi hình, đồng hồ giữ trạng thái gần nhất.</p>
+  <p class="muted">Khi đóng hẳn trang, camera và âm thanh dừng. Với “Tiếp tục tính”, thời gian được cộng lúc mở lại trên cùng trình duyệt. Phiên đã tạm dừng vẫn dừng.</p>
   <h3>Camera AI</h3>
   <label class="row">Nhận diện<select id="detection">
     <option value="desk">Học tại bàn</option>
@@ -1942,7 +1955,7 @@ $('settings').onclick=()=>{
     <option value="1">1 lần/giây</option><option value="3">3 lần/giây</option>
     <option value="5">5 lần/giây</option>
   </select></label>
-  <p>Nếu rời bàn quá thời gian chờ, đồng hồ tự dừng và ghi nhận thời gian vắng. Đồng hồ chạy lại khi cậu quay về. Khi bật AI, hãy giữ tab này ở phía trước.</p>
+  <p>Nếu rời bàn quá thời gian chờ, đồng hồ tự dừng và ghi nhận thời gian vắng. Đồng hồ chạy lại khi cậu quay về.</p>
   <label class="row">Dừng khi nhắm mắt<select id="sleepSec">
     <option value="0">Tắt</option><option value="10">10 giây</option>
     <option value="15">15 giây</option><option value="30">30 giây</option><option value="60">60 giây</option>
@@ -1953,6 +1966,8 @@ $('settings').onclick=()=>{
   <p>Q · Đếm xuôi &nbsp; E · Đếm ngược<br>Space hoặc Enter · Bắt đầu, tạm dừng, tiếp tục<br>R · Đặt lại &nbsp; F · Toàn màn hình</p>
   <div class="actions"><button class="primary" id="ok">Xong</button></div>`)
  $('lookLink').onclick=appearance;$('soundLink').onclick=soundPanel;$('zoneLink').onclick=zones;$('transferLink').onclick=transfer
+ $('countClosed').value=cfg.countClosed?'yes':'no'
+ $('countClosed').onchange=e=>{tick();cfg.countClosed=e.target.value==='yes';save();checkpointRun()}
  $('sleepSec').value=cfg.sleepSec
  $('sleepSec').onchange=()=>{
    tick();cfg.sleepSec=Number($('sleepSec').value);save();ignoreUntil=0;prepareEyes();cameraUI();draw()
@@ -1993,30 +2008,143 @@ function advance(r,from,to,mode,cutoff,sleeping=false){
  return false
 }
 
+// Account elapsed wall time using the state at the start of an interval.
+// Hiding a tab is not a negative detection. Only a fresh frame can start
+// a new absence. A confirmed absence or sleep still pauses the timer.
+let background=document.hidden,returning=false,waitingForFrame=true,cameraMessage=''
+function timerWindow(now){
+ let mode=cam,cutoff=Infinity
+ if((background||returning)&&(cam==='loading'||(cam==='ready'&&waitingForFrame&&!found&&missed===null)))mode='off'
+ if(mode==='ready'){
+   if(!found)cutoff=graceEnd()
+   else if(!background&&!returning)cutoff=lastFresh+cfg.grace*1000
+ }
+ const counting=!!run&&!run.paused&&(mode==='off'||(mode==='ready'&&!asleep&&now<cutoff))
+ return {mode,cutoff,counting}
+}
+let lastRunning
+function checkpointRun(){
+ if(!run)return
+ const counting=timerWindow(stamp).counting
+ // Keep recovery data out of exported / completed study records.
+ const clock={at:stamp,live:counting&&cfg.countClosed,camera:cam!=='off'}
+ write('current',{...run,clock})
+ checkpoint=stamp;lastRunning=counting
+}
 function tick(){
  if(!run)return
- const now=Date.now(),from=stamp;stamp=now
- const cutoff=found?lastFresh+cfg.grace*1000:graceEnd()
- if(advance(run,from,now,cam,cutoff,asleep)){finish(true);return}
- if(now-checkpoint>=5000){write('current',run);checkpoint=now}
+ const now=Date.now(),from=stamp
+ if(now<from)return
+ stamp=now
+ const {mode,cutoff,counting}=timerWindow(now)
+ const remaining=run.duration*1000-run.focus
+ if(advance(run,from,now,mode,cutoff,asleep)){
+   finish(true,false,from+remaining)
+   return
+ }
+ if(counting!==lastRunning||now-checkpoint>=5000)checkpointRun()
  draw()
 }
 function watch(){clearInterval(interval);interval=setInterval(tick,300)}
+
+// A browser may reopen the same origin in another tab while its first tab
+// is still timing. Only one document should restore or finish a session.
+let releaseOwner,claiming=false,leaving=false
+function releaseClock(){
+ releaseOwner?.();releaseOwner=null
+}
+function claimClock(startNew){
+ if(claiming||run||leaving)return
+ const enter=()=>{
+   if(leaving)return
+   const saved=read('current',null)
+   if(saved)restoreRun(saved)
+   else if(startNew){
+     run={mode:cfg.mode,duration:cfg.duration,subject:cfg.subject,spans:[],sleep:0,focus:0,away:0,rest:0,paused:false,start:Date.now()}
+     resetEyes();stamp=run.start;watch();checkpointRun();layout()
+     if(cfg.countClosed&&!read('backgroundNotice',false)){
+       toast('Đổi tab vẫn tính giờ. Nếu đóng trang, thời gian sẽ được cộng khi mở lại. Có thể đổi trong Cài đặt.')
+       write('backgroundNotice',true)
+     }
+   }
+ }
+ if(!navigator.locks?.request){enter();return}
+ claiming=true
+ navigator.locks.request(prefix+'timer',{ifAvailable:true},lock=>{
+   claiming=false
+   if(!lock){toast('Một tab Focus Tracker khác đang giữ phiên học. Hãy dùng tab đó.');return}
+   const done=new Promise(resolve=>{releaseOwner=resolve})
+   enter()
+   if(!run)releaseClock()
+   return done
+ }).catch(()=>{
+   if(claiming){claiming=false;enter()}
+   else releaseClock()
+ })
+}
 function play(){
  if(cfg.sound)enableSound()
- if(!run){
-   run={mode:cfg.mode,duration:cfg.duration,subject:cfg.subject,spans:[],sleep:0,focus:0,away:0,rest:0,paused:false,start:Date.now()}
-   resetEyes();stamp=run.start;watch()
- }else{
-   tick();if(!run)return
-   run.paused=!run.paused
-   if(cam!=='off'){clearPresence();cameraUI()}
- }
- write('current',run);layout()
+ if(!run){claimClock(true);return}
+ tick();if(!run)return
+ run.paused=!run.paused
+ if(cam!=='off'){clearPresence();cameraUI()}
+ checkpointRun();layout()
 }
-function finish(completed=false,discard=false){
+function restoreRun(saved){
+ const {clock,...record}=saved
+ const now=Date.now()
+ run=record
+ const resume=!!clock?.live&&!record.paused&&Number.isSafeInteger(clock.at)&&clock.at>=record.start&&clock.at<=now
+ stamp=now
+ run.paused=!resume
+ if(resume){
+   const left=run.duration*1000-run.focus
+   if(advance(run,clock.at,now,'off',Infinity)){
+     finish(true,false,clock.at+left,true)
+     return
+   }
+   if(now-clock.at>=1000)showGap(clock.at,now)
+   if(cfg.sound&&!audio){
+     const unlock=()=>{
+       document.removeEventListener('pointerdown',unlock)
+       document.removeEventListener('keydown',unlock)
+       if(run===record&&cfg.sound){enableSound();syncAudio()}
+     }
+     document.addEventListener('pointerdown',unlock)
+     document.addEventListener('keydown',unlock)
+   }
+   if(clock.camera)toast('Phiên đang chạy. Bật lại Camera AI nếu cần.')
+ }else toast('Đã khôi phục phiên tạm dừng. Bật lại camera nếu cần.')
+ watch();checkpointRun();layout()
+}
+function showGap(start,end){
+ const box=$('recovered')
+ $('gapText').textContent='Đã tính thêm '+fmt(end-start)+' khi đóng trang.'
+ box.hidden=false
+ $('keepGap').onclick=()=>{box.hidden=true}
+ $('omitGap').onclick=()=>{
+   box.hidden=true
+   if(!run)return
+   // The interval may already have merged with adjacent focus spans.
+   if(run.spans){
+     const kept=[]
+     for(const [a,b,type] of run.spans){
+       if(type!=='focus'||b<=start||a>=end){kept.push([a,b,type]);continue}
+       if(a<start)kept.push([a,start,type])
+       if(b>end)kept.push([end,b,type])
+     }
+     run.spans=kept
+   }
+   run.focus-=end-start
+   checkpointRun();draw()
+   toast('Đã bỏ khoảng thời gian đóng trang.')
+ }
+}
+
+function finish(completed=false,discard=false,end=Date.now(),closed=false){
  if(!run)return
- const record={...run,end:Date.now()}
+ const record={...run,end}
+ $('recovered').hidden=true;releaseClock()
  clearInterval(interval);run=null;write('current',null)
  previewBed=false;stopAlert();stopCamera()
  if(!discard&&record.focus>0){
@@ -2024,9 +2152,10 @@ function finish(completed=false,discard=false){
  }
  layout()
  if(discard){dialog.close();toast('Đã đặt lại đồng hồ');return}
- const ringing=completed&&playAlert('end')
+ const ringing=completed&&!closed&&playAlert('end')
  openPanel(completed?'Hết giờ!':'Đã kết thúc phiên','<div class="summary">'+fmt(record.focus)+'</div><p id="result"></p><div class="row">Vắng mặt <b>'+fmt(record.away)+'</b></div><div class="row">Tạm nghỉ <b>'+fmt(record.rest)+'</b></div>'+(record.sleep?'<div class="row">Nhắm mắt lâu <b>'+fmt(record.sleep)+'</b></div>':'')+'<div class="actions"><button class="primary" id="done">'+(ringing?'Tắt chuông và đóng':'Xong')+'</button></div>')
  $('result').textContent=record.focus?'Đã lưu phiên học · '+record.subject:'Chưa có thời gian học để lưu.'
+ if(closed)$('result').textContent='Đã lưu phiên '+record.subject+' · Hết giờ lúc '+clockFormat.format(end)+' khi trang đã đóng.'
  $('done').onclick=()=>dialog.close()
 }
 function reset(){
@@ -2043,7 +2172,7 @@ $('home').onclick=()=>{$('clock').scrollIntoView({block:'center'});if(cam==='rea
 const models=new Map()
 let confirmations=0,viewToken=0
 function clearPresence(){
-  viewToken++
+  returning=false;waitingForFrame=true;viewToken++
   resetEyes();ignoreUntil=0
   found=false
   missed=null
@@ -2080,10 +2209,14 @@ function stopCamera(){
  cameraUI()
 }
 function failCamera(reason){
+ const fallback=background||returning
  tick()
+ const keep=fallback&&timerWindow(Date.now()).counting
  stopCamera()
- if(run&&!run.paused)play()
- toast(reason||'Không thể mở camera. Kiểm tra quyền truy cập hoặc tiếp tục khi camera tắt.')
+ if(run&&!run.paused&&!keep)play()
+ const msg=keep?'Camera đã ngắt khi chuyển tab. Đồng hồ vẫn chạy. Bật lại camera nếu cần.':reason||'Không thể mở camera. Kiểm tra quyền truy cập hoặc tiếp tục khi camera tắt.'
+ if(background)cameraMessage=msg
+ else toast(msg)
 }
 // A single false positive on an empty chair must not restart the clock.
 // Reacquire immediately during grace but require two hits after a real absence.
@@ -2100,36 +2233,41 @@ function observe(seen,now){
 }
 async function scan(key){
  if(key!==generation)return
- if(document.hidden||run?.paused){
+ if(run?.paused||(background&&!run)){
    lastFresh=Date.now()
- }else if(video.readyState>=2&&video.currentTime!==lastFrame){
+ }else if(!video.paused&&!stream?.getVideoTracks()[0]?.muted&&video.readyState>=2&&video.currentTime!==lastFrame){
    lastFrame=video.currentTime
    lastFresh=Date.now()
    const token=viewToken
    let seen
    try{seen=await detector.detect(video,found||Date.now()<graceEnd())}
    catch{
-     if(key===generation){
+     if(key===generation&&token===viewToken){
        models.delete(cfg.detection)
        failCamera('Không đọc được khung hình. Thử bật lại camera hoặc đổi chế độ nhận diện.')
+       return
      }
-     return
    }
    if(key!==generation)return
-   if(token===viewToken&&!document.hidden&&!run?.paused){
+   if(token===viewToken&&!run?.paused){
      tick()
      if(key!==generation)return
+     returning=false
      observe(seen,Date.now())
+     if(!seen||found)waitingForFrame=false
      checkEyes(Date.now())
      cam='ready'
      cameraUI()
-     if(run)draw()
+     if(run){
+       if(lastRunning!==timerWindow(stamp).counting)checkpointRun()
+       draw()
+     }
    }
- }else if(Date.now()-lastFresh>6000){
+ }else if(!background&&Date.now()-lastFresh>6000){
    failCamera('Camera không gửi hình mới. Hãy bật lại camera hoặc tiếp tục đếm thủ công.')
    return
  }
- scanId=setTimeout(()=>scan(key),document.hidden||run?.paused?750:1000/cfg.speed)
+ scanId=setTimeout(()=>scan(key),background?1000:run?.paused?750:1000/cfg.speed)
 }
 function loadModel(kind){
  if(!models.has(kind))models.set(kind,createDetector(kind).catch(err=>{models.delete(kind);throw err}))
@@ -2152,9 +2290,13 @@ async function startCamera(){
    const model=await loadModel(cfg.detection)
    if(generation!==key)return
    detector=model
+   if(!read('cameraNotice',false)){
+     toast('Khi chuyển tab, Camera AI vẫn kiểm tra nếu trình duyệt cho phép.')
+     write('cameraNotice',true)
+   }
    prepareEyes()
    lastFrame=-1;lastFresh=Date.now()
-   if(run?.paused||document.hidden){cam='ready';cameraUI()}
+   if(run?.paused){cam='ready';cameraUI()}
    scan(key)
  }catch{
    if(generation===key)failCamera(stream?'Không tải được AI. Kiểm tra mạng hoặc đổi chế độ nhận diện trong Cài đặt.':null)
@@ -2166,13 +2308,48 @@ $('awake').onclick=()=>{
 $('camera').onclick=()=>{if(cam==='off')startCamera();else{tick();stopCamera()}}
 $('hideCam').onclick=()=>{showPreview=false;cameraUI()}
 $('preview').onclick=()=>{if(cam==='off')startCamera();else{showPreview=!showPreview;cameraUI()}}
-document.addEventListener('visibilitychange',()=>{
+function visibilityChanged(){
+ if(leaving||background===document.hidden)return
+ // Settle the old interval first. A browser can delay every tick until
+ // visibility returns, so changing the cutoff before this tick loses time.
  tick()
- if(cam!=='off'){clearPresence();cameraUI()}
- if(run)write('current',run)
+ background=document.hidden
+ if(cam!=='off'){
+   viewToken++
+   if(!background){
+     returning=true
+     lastFresh=Date.now()
+     if(video.paused&&stream)video.play().catch(()=>{})
+   }
+   cameraUI()
+ }
+ if(run){checkpointRun();draw()}
+ if(!background){
+   wallClock()
+   if(cameraMessage){toast(cameraMessage);cameraMessage=''}
+ }
+}
+document.addEventListener('visibilitychange',visibilityChanged)
+window.addEventListener('pagehide',()=>{
+ leaving=true
+ tick();checkpointRun()
+ clearInterval(interval);run=null;releaseClock()
+ previewBed=false;stopAlert();stopCamera()
 })
-window.addEventListener('pagehide',()=>{tick();if(run){run.paused=true;write('current',run)}previewBed=false;stopAlert();stopCamera()})
-window.addEventListener('pageshow',()=>{stamp=Date.now();layout()})
+window.addEventListener('pageshow',e=>{
+ if(e.persisted||leaving){
+   leaving=false;background=document.hidden
+   $('recovered').hidden=true
+   Object.assign(cfg,read('settings',{}))
+   makeZone(cfg.zone);todayTotal();applyLook()
+   if(read('current',null))claimClock(false)
+ }
+ layout()
+})
+window.addEventListener('storage',e=>{
+ if(e.key===prefix+'history'){todayTotal();refreshToday()}
+})
+
 document.addEventListener('keydown',e=>{
  if(dialog.open||e.ctrlKey||e.altKey||e.metaKey||e.repeat)return
  const k=e.key.toLowerCase()
@@ -2314,7 +2491,7 @@ $('look').onclick=appearance;$('zone').onclick=zones
 makeZone(cfg.zone);todayTotal();wallClock();restoreAppearance()
 setInterval(wallClock,1000)
 
-if(run){run.paused=true;stamp=Date.now();watch();toast('Đã khôi phục phiên tạm dừng. Bật lại camera nếu cần.')}
+if(read('current',null))claimClock(false)
 layout();cameraUI()
 
 
