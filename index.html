@@ -413,6 +413,86 @@ dialog:has(#studio) .title{margin-bottom:14px}
  #studio #fontPanel .useFont{margin:13px 3px}
  #studio #contrast{font-size:.73rem}
 }
+/* Shared sound controls and independent event previews */
+dialog:has(#soundPanel){width:min(570px,95vw);padding:21px 24px 22px;max-height:93dvh}
+dialog:has(#soundPanel) .title{margin-bottom:14px}
+#master{position:absolute;top:27px;right:75px;gap:10px;padding:4px 0;font-size:.86rem;color:var(--soft)}
+#master:hover{background:transparent;color:var(--accent)}
+#master[aria-checked=true] .toggle{background:#62b6a2}
+#soundPanel button:disabled{opacity:.45}
+#soundPanel .muted{font-size:.82rem;line-height:1.55;margin:12px 0}
+#soundPanel .muted:empty{display:none}
+#soundPanel #volumeHint,#soundPanel #audioStatus{color:var(--accent);margin:7px 0 10px}
+.soundTabs{display:flex;background:#0e142c;border-radius:14px;padding:4px;gap:4px}
+.soundTabs button{flex:1;height:41px;font-size:.94rem;color:var(--soft)}
+.soundTabs .chosen{background:#303751;color:var(--accent)}
+.soundLevel{display:flex;align-items:center;gap:14px;margin:21px 0;font-size:.88rem}
+.soundLevel label{white-space:nowrap}
+.soundLevel output{width:40px;text-align:right;font-size:.86rem;color:var(--accent);font-variant-numeric:tabular-nums}
+#level{flex:1;cursor:pointer;height:28px;padding:0;border:0;background:transparent;accent-color:var(--accent);min-width:40px}
+#level::-webkit-slider-runnable-track{height:6px;border-radius:10px;background:linear-gradient(to right,var(--accent) var(--pct),#434c6c var(--pct))}
+#level::-webkit-slider-thumb{margin-top:-5px}
+.sRow{display:grid;grid-template-columns:1.06fr 1.1fr .72fr 42px;align-items:center;gap:12px;min-height:59px;border-bottom:1px solid #ffffff15;font-size:.92rem}
+.sRow.sTitles{color:var(--soft);font-size:.77rem;min-height:29px}
+.sTitles span:last-child{text-align:center}
+.sRow label{display:flex;align-items:center;gap:10px;cursor:pointer;min-height:38px}
+.sRow input{margin:0;width:18px;height:18px;padding:0;border:0;accent-color:var(--accent);cursor:pointer;flex-shrink:0}
+.sRow label:has(input:not(:checked)){color:var(--soft)}
+.sRow select{padding:10px 25px 10px 11px;background-position:right 8px center;cursor:pointer;width:100%;font-size:.86rem}
+.soundTest{width:38px;height:38px;justify-self:center;border-radius:50%;color:var(--accent);border:1px solid #ffcfaa48;background-color:#ffcfaa0d}
+.soundTest[aria-pressed=true]{background-color:var(--accent);color:#271c22}
+.sUpload{display:flex;align-items:center;border:1px dashed #969fc477;border-radius:16px;background:#ffffff03;margin-top:16px}
+#audioChoose{padding:14px 16px;text-align:left;justify-content:start;gap:14px;min-width:0;flex:1;color:var(--accent)}
+#audioChoose span{min-width:0}
+#audioChoose strong,#audioChoose small{display:block}
+#audioChoose strong,#customBed span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#audioChoose strong{font-size:.91rem;font-weight:500}
+#audioChoose small{margin-top:4px;font-size:.76rem;color:var(--soft);font-weight:400;line-height:1.5}
+#audioRemove{color:var(--soft);margin-right:6px;flex:none}
+#soundPanel .actions{justify-content:space-between;margin-top:19px}
+#soundPanel .actions button{padding:11px 21px;font-size:.91rem}
+.bedGrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.bedGrid button,#customBed{min-height:61px;display:flex;align-items:center;justify-content:flex-start;border:1px solid #ffffff29;background:#ffffff04;padding:10px 18px;gap:11px;font-size:.92rem}
+.bedGrid button svg,#customBed svg{color:#b1b9e7}
+.bedGrid .chosen,#customBed.chosen{border-color:var(--accent);background:#ffcfaa0d;color:var(--accent)}
+.bedGrid .chosen svg,#customBed.chosen svg{color:inherit}
+#customBed{margin-top:10px;width:100%;min-height:48px}
+.bedInfo{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-top:6px}
+#tryBed{flex:none;color:var(--accent);font-size:.82rem;min-height:41px}
+@media(max-width:550px){
+ dialog:has(#soundPanel){padding:15px}
+ #master{top:21px;right:58px;font-size:.78rem;gap:6px}
+ .soundTabs button{font-size:.85rem;gap:6px;height:38px}
+ .soundLevel{font-size:.81rem;gap:8px;margin:14px 0}
+ .soundLevel output{font-size:.8rem;width:36px}
+ .sRow{grid-template-columns:1.15fr 1.06fr .76fr 33px;gap:6px;min-height:53px;font-size:.8rem}
+ .sRow.sTitles{font-size:.74rem;min-height:26px}
+ .sRow input{width:16px;height:16px}
+ .sRow label{gap:6px}
+ .sRow select{padding:10px 16px 10px 6px;border-radius:9px;font-size:.76rem;background-position:right 4px center;background-size:11px}
+ .soundTest{width:32px;height:32px}
+ #soundPanel .muted{font-size:.77rem}
+ #audioChoose{padding:12px;gap:10px}
+ #audioChoose strong{font-size:.82rem}
+ #audioChoose small{font-size:.71rem}
+ #soundPanel .actions{margin-top:15px}
+ .bedGrid button,#customBed{padding:10px;min-height:53px;font-size:.82rem;gap:8px}
+ #tryBed{padding-inline:10px;gap:6px}
+}
+@media(max-width:412px){
+ .sRow{grid-template-columns:minmax(0,1fr) 79px 36px;grid-template-rows:27px 40px;gap:2px 8px;padding:8px 0}
+ .sRow.sTitles{display:none}
+ .sRow label{grid-column:1/-1;min-height:26px;font-size:.86rem;gap:8px}
+ .sRow select{font-size:.83rem;padding-left:10px;background-position:right 7px center}
+ .soundTest{width:35px;height:35px}
+ .soundLevel{margin:11px 0}
+ #soundPanel .muted{margin:8px 0}
+ #audioChoose{padding:10px}
+ #master{font-size:.74rem;right:54px}
+ #masterLabel{display:none}
+ #soundPanel .actions button{font-size:.84rem;padding:10px 18px}
+ .bedInfo{gap:9px}
+}
 </style>
 </head>
 <body>
@@ -726,6 +806,12 @@ function sleepHint(){
 'use strict'
 const $=id=>document.getElementById(id)
 const paths={
+ bell:'M4 17h16l-2-3V9a6 6 0 1 0-12 0v5l-2 3M10 20a2.5 2.5 0 0 0 4 0M12 2v1',
+ wave:'M3 11v2m4-6v10m5-14v18m5-13v8m4-6v4',
+ rain:'M5 14a4.7 4.7 0 0 1 1-9 6 6 0 0 1 11 2 4 4 0 0 1 2 7M9 13l-2 6m6-6-3 9m7-9-2 6',
+ sea:'M2 6q2-3 5 0t5 0t5 0t5 0M2 12q2-3 5 0t5 0t5 0t5 0M2 18q2-3 5 0t5 0t5 0t5 0',
+ brown:'M3 8v8m4-12v16m5-13v10m5-14v18m4-12v6',
+ trash:'M3 6h18M9 6V3h6v3M5 6l1 15h12l1-15m-9 4v7m4-7v7',
  photo:'M5 3h14q2 0 2 2v14q0 2-2 2H5q-2 0-2-2V5q0-2 2-2ZM3 17l5-5 4 4 4-5 5 6M9 8a1.25 1.25 0 1 1-2.5 0A1.25 1.25 0 1 1 9 8',
  next:'M4 12h15m-6-6 6 6-6 6',upload:'M12 16V3m-5 5 5-5 5 5M3 15v4q0 2 2 2h14q2 0 2-2v-4',
  palette:'M12 2a10 10 0 1 0 0 20h1a2 2 0 0 0 1.7-3c-1-2.1-.6-4 2.4-4H19c2.1 0 3-1.3 3-3.4C22 6.5 17.7 2 12 2ZM7 10a.65.65 0 1 0 0 .01M10 6.8a.65.65 0 1 0 0 .01M15 7a.65.65 0 1 0 0 .01M6.7 14.5a.65.65 0 1 0 0 .01',
@@ -1265,27 +1351,479 @@ function appearance(){
 let previewResize
 window.addEventListener('resize',()=>{clearTimeout(previewResize);previewResize=setTimeout(updatePreview,220)})
 
+// Keep the original master setting and three beeps for existing users.
+const soundNames={beep:'Bíp cổ điển',glass:'Pha lê',wood:'Gõ gỗ',drop:'Giọt nước',bell:'Chuông đồng',pulse:'Bíp đôi'}
+const eventNames={end:'Hết giờ',sleep:'Nhắm mắt',away:'Rời bàn'}
+const ambientNames={off:'Tắt',rain:'Mưa nhẹ',sea:'Sóng biển',brown:'Nhiễu nâu'}
+function soundDefaults(){
+ return {ringLevel:65,ambientLevel:30,ambient:'off',alerts:{
+   end:{on:true,tone:'beep',repeat:3},sleep:{on:false,tone:'pulse',repeat:2},away:{on:false,tone:'wood',repeat:1}
+ }}
+}
+for(const [key,value] of Object.entries(soundDefaults()))cfg[key]??=value
 function setSound(){
- $('sound').innerHTML=icon(cfg.sound?'volume':'mute',21)
- $('sound').title=cfg.sound?'Tắt chuông báo':'Bật chuông báo'
- $('sound').setAttribute('aria-pressed',cfg.sound)
+ const button=$('sound')
+ button.innerHTML=icon(cfg.sound?'volume':'mute',21)
+ button.title='Âm thanh · '+(cfg.sound?'Đang bật':'Đang tắt')
+ button.setAttribute('aria-label',button.title)
+ button.setAttribute('aria-haspopup','dialog')
 }
-let audio,voices=[]
+let audio,ringBus,ambientBus,playingAlert=null,previewBed=false,bed=null
+let savedChime=null,savedTrack=null,trackPlayer=null,trackSource=null
+const gainLevel=percent=>Math.pow(percent/100,1.5)
+function volumeChange(){
+ if(!audio)return
+ ringBus.gain.setTargetAtTime(cfg.sound?gainLevel(cfg.ringLevel):0,audio.currentTime,.012)
+ ambientBus.gain.setTargetAtTime(cfg.sound?gainLevel(cfg.ambientLevel):0,audio.currentTime,.025)
+}
+function soundMessage(t){
+ if(dialog.open&&$('audioStatus'))$('audioStatus').textContent=t
+ else toast(t)
+}
 function enableSound(){
- try{audio??=new AudioContext();if(audio.state==='suspended')audio.resume().catch(()=>{})}catch{}
+ try{
+   if(!audio){
+     const Context=window.AudioContext||window.webkitAudioContext
+     audio=new Context()
+     ringBus=audio.createGain();ambientBus=audio.createGain()
+     ringBus.gain.value=ambientBus.gain.value=0
+     ringBus.connect(audio.destination);ambientBus.connect(audio.destination)
+     volumeChange()
+   }
+   if(audio.state!=='running')audio.resume().catch(()=>soundMessage('Trình duyệt đang chặn âm thanh. Hãy thử bấm Nghe thử.'))
+   return true
+ }catch{soundMessage('Trình duyệt này chưa hỗ trợ âm thanh.');return false}
 }
-function silence(){voices.forEach(v=>v.stop());voices=[]}
-function beep(times=1){
- if(!audio||!cfg.sound)return
- silence()
- for(let i=0;i<times;i++){
-   const voice=audio.createOscillator(),gain=audio.createGain(),t=audio.currentTime+i*.85
-   voice.frequency.value=820;voice.connect(gain);gain.connect(audio.destination)
-   gain.gain.setValueAtTime(.001,t);gain.gain.exponentialRampToValueAtTime(.145,t+.025);gain.gain.exponentialRampToValueAtTime(.001,t+.62)
-   voice.start(t);voice.stop(t+.7);voices.push(voice)
+// A local alarm uses just a short mono excerpt. A background track is
+// streamed from its local file instead of decoding an entire track into RAM.
+let audioDB
+async function audioFile(kind,action='get',item){
+ if(!audioDB)audioDB=new Promise((resolve,reject)=>{
+   const q=indexedDB.open('focus-audio',1)
+   q.onupgradeneeded=()=>q.result.createObjectStore('files')
+   q.onerror=()=>reject(q.error)
+   q.onsuccess=()=>resolve(q.result)
+ })
+ const db=await audioDB
+ return new Promise((resolve,reject)=>{
+   const tx=db.transaction('files',action==='get'?'readonly':'readwrite')
+   const store=tx.objectStore('files')
+   const q=action==='put'?store.put(item,kind):store[action](kind)
+   tx.oncomplete=()=>resolve(q.result)
+   tx.onabort=()=>reject(tx.error)
+ })
+}
+function releaseTrack(){
+ if(!trackPlayer)return
+ trackPlayer.pause();trackSource?.disconnect()
+ URL.revokeObjectURL(trackPlayer.src)
+ trackPlayer.removeAttribute('src')
+ trackPlayer=trackSource=null
+}
+function getTrackPlayer(file){
+ const player=new Audio()
+ player.preload='metadata';player.loop=true;player.src=URL.createObjectURL(file)
+ return player
+}
+const audioFilesReady=Promise.all([audioFile('ring'),audioFile('bed')]).then(([ring,track])=>{
+ savedChime=ring||null;savedTrack=track||null
+ if(savedTrack)trackPlayer=getTrackPlayer(savedTrack)
+}).catch(()=>{})
+function stopAlert(){
+ if(!playingAlert)return
+ const old=playingAlert
+ playingAlert=null
+ old.gain.disconnect()
+ for(const source of old.nodes){source.onended=null;try{source.stop()}catch{}}
+ updatePlayers()
+}
+function playAlert(key,preview=false){
+ const setting=cfg.alerts[key]
+ if(!cfg.sound||!cfg.ringLevel||(!preview&&!setting.on)||!audio)return false
+ stopAlert()
+ const gain=audio.createGain(),nodes=[]
+ gain.connect(ringBus)
+ const alert={key,preview,nodes,gain}
+ playingAlert=alert
+ const tone=setting.tone==='custom'&&!savedChime?'beep':setting.tone
+ let sample
+ if(tone==='custom'){
+   sample=audio.createBuffer(1,savedChime.samples.length,savedChime.rate)
+   sample.copyToChannel(savedChime.samples,0)
+ }
+ // Each hit has a short attack and a smooth decay to prevent clicks.
+ let lastEnd=0,lastNode
+ function hit(at,hz,level,length,finishHz=hz,shape='sine'){
+   const env=audio.createGain(),node=sample?audio.createBufferSource():audio.createOscillator()
+   if(sample)node.buffer=sample
+   else{
+     node.type=shape;node.frequency.setValueAtTime(hz,at)
+     if(hz!==finishHz)node.frequency.exponentialRampToValueAtTime(finishHz,at+length*.72)
+   }
+   const attack=Math.min(length*.1,sample ? .01 : (tone==='beep' ? .025 : .006))
+   env.gain.setValueAtTime(.0001,at)
+   env.gain.linearRampToValueAtTime(level,at+attack)
+   if(sample)env.gain.setValueAtTime(level,at+Math.max(attack,length-.035))
+   env.gain.exponentialRampToValueAtTime(.0001,at+length)
+   node.connect(env);env.connect(gain);nodes.push(node)
+   node.start(at);node.stop(at+length)
+   if(at+length>lastEnd){lastNode=node;lastEnd=at+length}
+ }
+ const spacing=sample?sample.duration+.22:tone==='bell'?1.34:tone==='wood'?.52:.85
+ const start=audio.currentTime+.025
+ for(let i=0;i<setting.repeat;i++){
+   const t=start+i*spacing
+   switch(tone){
+    case 'custom':hit(t,0,.82,sample.duration);break
+    case 'glass':hit(t,1270,.19,.79);hit(t,2570,.056,.48);hit(t,3820,.025,.24);break
+    case 'wood':hit(t,495,.37,.17,345,'triangle');hit(t,1100,.15,.09,760);break
+    case 'drop':hit(t,410,.35,.33,1430);hit(t+.017,780,.07,.21,2120);break
+    case 'bell':hit(t,525,.22,1.28);hit(t,1061,.12,.91);hit(t,1520,.05,.45);hit(t,2254,.025,.25);break
+    case 'pulse':hit(t,960,.23,.19);hit(t+.21,960,.23,.19);break
+    default:hit(t,820,.28,.65)
+   }
+ }
+ lastNode.onended=()=>{
+   if(playingAlert!==alert)return
+   playingAlert=null;gain.disconnect();updatePlayers()
+   if(key==='end'&&$('done')&&dialog.open)$('done').textContent='Xong'
+ }
+ updatePlayers()
+ return true
+}
+// A single loop is generated on demand. Noise is filtered and shaped in
+// the buffer once so no per-frame synthesis competes with the camera.
+let noiseCache
+function ambientBuffer(kind){
+ if(noiseCache?.kind===kind)return noiseCache.buffer
+ const rate=24000,seconds=kind==='sea'?18:9
+ const buffer=audio.createBuffer(2,rate*seconds,rate)
+ for(let channel=0;channel<2;channel++){
+   const dest=buffer.getChannelData(channel)
+   const overlap=960
+   const out=new Float32Array(dest.length+overlap)
+   let low=0,brown=0
+   for(let i=0;i<out.length;i++){
+     const white=Math.random()*2-1
+     low+=.13*(white-low);brown=.992*brown+.035*white
+     const t=i/rate
+     if(kind==='sea'){
+       const swell=.5+.5*Math.cos(2*Math.PI*t/6+.53*Math.sin(2*Math.PI*t/seconds)+.1*channel)
+       out[i]=.27*brown+(.22+.73*swell*swell)*(.61*low+.12*white)
+     }else if(kind==='rain')out[i]=.11*white+.34*low+.11*brown
+     else out[i]=.74*brown
+   }
+   if(kind==='rain'){
+     for(let n=0;n<1400;n++){
+       const i=Math.floor(Math.random()*(out.length-720)),pitch=900+Math.random()*2500,energy=.02+.14*Math.random()**4
+       for(let k=0;k<720;k++)out[i+k]+=energy*Math.sin(k*2*Math.PI*pitch/rate)*Math.exp(-k/119)
+     }
+   }
+   dest.set(out.subarray(0,dest.length))
+   // Equal-power crossfade from the tail to the first 40 milliseconds.
+   for(let i=0;i<overlap;i++){
+     const a=i/overlap*Math.PI/2
+     dest[i]=out[i]*Math.sin(a)+out[dest.length+i]*Math.cos(a)
+   }
+ }
+ noiseCache={kind,buffer}
+ return buffer
+}
+function stopBed(){
+ if(!bed)return
+ const old=bed;bed=null
+ if(old.player)old.player.pause()
+ else{
+   old.gain.gain.setTargetAtTime(0,audio.currentTime,.014)
+   old.source.stop(audio.currentTime+.075)
  }
 }
-$('sound').onclick=()=>{cfg.sound=!cfg.sound;save();setSound();if(cfg.sound){enableSound();beep()}else silence()}
+function syncBed(active){
+ const kind=cfg.ambient
+ const wanted=audio&&cfg.sound&&cfg.ambientLevel>0&&kind!=='off'&&(previewBed||active)
+ if(!wanted){if(bed){stopBed();updatePlayers()}return}
+ if(bed?.kind===kind)return
+ stopBed()
+ if(kind==='custom'){
+   if(!trackPlayer)return
+   const current=bed={kind,player:trackPlayer}
+   const failed=()=>{
+     if(bed!==current)return
+     stopBed();previewBed=false;cfg.ambient='off';save()
+     soundMessage('Không thể phát tệp này. Thử một tệp MP3 hoặc WAV khác.')
+     refreshAudioPanel()
+   }
+   try{
+     if(!trackSource){
+       trackSource=audio.createMediaElementSource(trackPlayer)
+       trackSource.connect(ambientBus)
+     }
+     trackPlayer.play().catch(failed);updatePlayers()
+   }catch{failed()}
+ }else{
+   const source=audio.createBufferSource(),gain=audio.createGain()
+   source.buffer=ambientBuffer(kind);source.loop=true
+   source.connect(gain);gain.connect(ambientBus)
+   gain.gain.value=0;gain.gain.setTargetAtTime(1,audio.currentTime,.06)
+   source.onended=()=>{source.disconnect();gain.disconnect()}
+   source.start();bed={kind,source,gain};updatePlayers()
+ }
+}
+// Only signal a transition after the camera has actually seen the learner.
+// Do not treat initial acquisition, a hidden tab or a short glance away as an alert.
+let alertState='',seenDuringRun=false
+function syncAudio(){
+ const tracking=!!run&&!run.paused
+ const ready=tracking&&cam==='ready'&&!document.hidden
+ if(!ready)seenDuringRun=false
+ else if(found)seenDuringRun=true
+ const absent=ready&&seenDuringRun&&!found&&missed!==null&&Date.now()>=graceEnd()
+ const state=absent?'away':ready&&asleep?'sleep':''
+ if(alertState!==state){
+   if(playingAlert&&!playingAlert.preview&&playingAlert.key===alertState)stopAlert()
+   alertState=state
+   if(state)playAlert(state)
+ }
+ const count=tracking&&(cam==='off'||(ready&&!asleep&&((found&&Date.now()<lastFresh+cfg.grace*1000)||Date.now()<graceEnd())))
+ syncBed(count)
+}
+function stopPreviews(){
+ clearTimeout(bedPreviewTimer);previewBed=false
+ if(playingAlert?.preview)stopAlert()
+ syncAudio()
+ updatePlayers()
+}
+
+let bedPreviewTimer,loadingFile=false
+function updatePlayers(){
+ if(!dialog.open||!$('soundPanel'))return
+ for(const key of Object.keys(eventNames)){
+   const b=$('try-'+key)
+   const playing=playingAlert?.preview&&playingAlert.key===key
+   const label=(playing?'Dừng nghe thử':'Nghe thử')+' · '+eventNames[key]
+   b.innerHTML=icon(playing?'stop':'play',16)
+   b.title=label;b.setAttribute('aria-label',label);b.setAttribute('aria-pressed',playing)
+   b.disabled=!cfg.sound||!cfg.ringLevel
+ }
+ const button=$('tryBed')
+ const live=!!bed&&!previewBed
+ button.disabled=live||!cfg.sound||!cfg.ambientLevel||cfg.ambient==='off'
+ button.innerHTML=icon(previewBed?'stop':'play',15)+(live?'Đang phát':previewBed?'Dừng thử':'Nghe thử')
+}
+function refreshAudioPanel(){
+ if(!dialog.open||!$('soundPanel'))return
+ $('master').setAttribute('aria-checked',cfg.sound)
+ $('masterLabel').textContent=cfg.sound?'Đang bật':'Đã tắt'
+ $('soundPanel').classList.toggle('mutedAll',!cfg.sound)
+ const background=$('ringPanel').hidden
+ const level=background?cfg.ambientLevel:cfg.ringLevel
+ $('level').value=level
+ $('levelValue').textContent=level+'%'
+ $('levelLabel').textContent=background?'Âm lượng nền':'Âm lượng chuông'
+ $('level').style.setProperty('--pct',level+'%')
+ $('volumeHint').textContent=!cfg.sound?'Bật âm thanh để nghe thử và phát khi học.':level?'':'Tăng âm lượng để nghe.'
+ for(const key of Object.keys(eventNames)){
+   const opt=cfg.alerts[key]
+   $('on-'+key).checked=opt.on
+   const menu=$('tone-'+key)
+   if(savedChime&&!menu.querySelector('option[value=custom]'))menu.add(new Option('Chuông riêng','custom'))
+   if(!savedChime)menu.querySelector('option[value=custom]')?.remove()
+   menu.value=opt.tone==='custom'&&!savedChime?'beep':opt.tone
+   $('repeat-'+key).value=opt.repeat
+ }
+ $('aiSoundNote').textContent='Bật camera để dùng cảnh báo nhắm mắt và rời bàn.'+(cfg.sleepSec?' Mỗi cảnh báo chỉ phát khi AI tự dừng đồng hồ.':' Tính năng dừng khi nhắm mắt đang tắt trong Cài đặt.')
+ for(const b of content.querySelectorAll('[data-bed]'))select(b,b.dataset.bed===cfg.ambient)
+ const file=background?savedTrack:savedChime
+ $('fileName').textContent=file?file.name:background?'Chọn tệp âm nền':'Chọn tệp chuông'
+ $('fileName').title=file?.name||''
+ $('audioChoose').disabled=loadingFile
+ $('audioRemove').hidden=!file;$('audioRemove').disabled=loadingFile
+ $('fileNote').textContent=background?'Lặp cả tệp · Tối đa 50 MB · Chỉ lưu trên máy':'Dùng tối đa 5 giây đầu · Tối đa 10 MB · Chỉ lưu trên máy'
+ $('customBed').hidden=!savedTrack
+ select($('customBed'),cfg.ambient==='custom')
+ $('customBed').querySelector('span').textContent=savedTrack?.name||''
+ updatePlayers()
+}
+function applyAudio(){
+ setSound();volumeChange();syncAudio();save();refreshAudioPanel()
+}
+async function readChime(file){
+ if(!enableSound())throw Error()
+ const decoded=await audio.decodeAudioData(await file.arrayBuffer())
+ if(decoded.duration<.05)throw Error()
+ const length=Math.min(decoded.sampleRate*5,decoded.length)
+ const samples=new Float32Array(length)
+ const channels=Math.min(2,decoded.numberOfChannels)
+ for(let ch=0;ch<channels;ch++){
+   const data=decoded.getChannelData(ch)
+   for(let i=0;i<length;i++)samples[i]+=data[i]/channels
+ }
+ return {samples,rate:decoded.sampleRate,name:file.name}
+}
+async function validateTrack(file){
+ const player=getTrackPlayer(file)
+ try{
+   await new Promise((resolve,reject)=>{
+     const timer=setTimeout(reject,12000)
+     player.onloadedmetadata=()=>{clearTimeout(timer);resolve()}
+     player.onerror=()=>{clearTimeout(timer);reject()}
+   })
+ }finally{URL.revokeObjectURL(player.src);player.removeAttribute('src')}
+}
+async function chooseSoundFile(file,background){
+ if(!file||loadingFile)return
+ const type=background?'bed':'ring'
+ const panel=$('soundPanel')
+ const send=message=>{if(dialog.open&&$('soundPanel')===panel)$('audioStatus').textContent=message;else toast(message)}
+ const limit=background?50:10
+ if(file.size>limit*1024**2){send('Tệp quá lớn. Hãy chọn tệp tối đa '+limit+' MB.');return}
+ if(!file.size||(!file.type.startsWith('audio/')&&!/\.(mp3|wav|m4a|aac|flac|ogg)$/i.test(file.name))){
+   send('Chọn một tệp âm thanh như MP3 hoặc WAV.');return
+ }
+ loadingFile=true;stopPreviews();refreshAudioPanel();send('Đang đọc tệp…')
+ if(cfg.sound)enableSound()
+ try{
+   let value
+   if(background){await validateTrack(file);value=file}
+   else value=await readChime(file)
+   await audioFilesReady
+   try{await audioFile(type,'put',value)}
+   catch{send('Không lưu được tệp. Hãy kiểm tra dung lượng và quyền lưu của trình duyệt.');return}
+   if(background){
+     stopBed();releaseTrack();savedTrack=value;trackPlayer=getTrackPlayer(value);cfg.ambient='custom'
+   }else{
+     savedChime=value
+     cfg.alerts.end.tone='custom'
+   }
+   send(background?'Đã chọn tệp làm âm nền.':'Đã chọn chuông riêng cho Hết giờ. Cậu cũng có thể chọn nó cho các cảnh báo AI.')
+   applyAudio()
+ }catch{send('Không đọc được âm thanh. Hãy thử tệp MP3 hoặc WAV khác.')}
+ finally{loadingFile=false;refreshAudioPanel()}
+}
+async function removeSoundFile(background){
+ if(loadingFile||!confirm('Xóa tệp âm thanh khỏi Focus Tracker? Tệp gốc trên máy vẫn được giữ.'))return
+ stopPreviews()
+ try{await audioFile(background?'bed':'ring','delete')}
+ catch{soundMessage('Không thể xóa tệp. Hãy thử lại.');return}
+ if(background){
+   if(cfg.ambient==='custom'){stopBed();cfg.ambient='off'}
+   releaseTrack();savedTrack=null
+ }else{
+   savedChime=null
+   for(const [key,s] of Object.entries(cfg.alerts)){
+     if(s.tone==='custom')s.tone=soundDefaults().alerts[key].tone
+   }
+ }
+ applyAudio();soundMessage('Đã xóa tệp khỏi Focus Tracker.')
+}
+function soundPanel(){
+ openPanel('Âm thanh',`
+ <div id="soundPanel">
+  <button id="master" role="switch" aria-label="Bật âm thanh"><span id="masterLabel"></span><span class="toggle"></span></button>
+  <div class="soundTabs">
+   <button id="ringTab" aria-controls="ringPanel">${icon('bell',18)}Chuông báo</button>
+   <button id="bedTab" aria-controls="bedPanel">${icon('wave',18)}Âm nền</button>
+  </div>
+  <div class="soundLevel"><label for="level" id="levelLabel"></label><input type="range" id="level" min="0" max="100" step="1"><output for="level" id="levelValue"></output></div>
+  <div id="volumeHint" class="muted" role="status"></div>
+  <section id="ringPanel">
+   <div class="sRow sTitles"><span>Sự kiện</span><span>Âm báo</span><span>Lặp</span><span>Thử</span></div>
+   ${Object.entries(eventNames).map(([key,name])=>`
+    <div class="sRow">
+     <label><input type="checkbox" id="on-${key}"><span>${name}</span></label>
+     <select aria-label="Âm báo ${name}" id="tone-${key}"></select>
+     <select aria-label="Số lần lặp ${name}" id="repeat-${key}"></select>
+     <button class="soundTest" id="try-${key}"></button>
+    </div>`).join('')}
+   <p id="aiSoundNote" class="muted"></p>
+  </section>
+  <section id="bedPanel" hidden>
+   <div class="bedGrid">
+    ${Object.entries(ambientNames).map(([id,label])=>`<button data-bed="${id}">${icon(id==='off'?'mute':id,22)}${label}</button>`).join('')}
+   </div>
+   <button id="customBed" hidden>${icon('wave',20)}<span></span></button>
+   <div class="bedInfo"><p class="muted">Phát khi học, tự dừng khi nghỉ hoặc khi AI tạm dừng đồng hồ.</p><button id="tryBed" class="secondary"></button></div>
+  </section>
+  <div class="sUpload">
+   <button id="audioChoose">${icon('upload',21)}<span><strong id="fileName"></strong><small id="fileNote"></small></span></button>
+   <input type="file" id="audioFile" accept="audio/*,.m4a,.wav,.mp3,.ogg,.flac" hidden>
+   <button id="audioRemove" class="icon" aria-label="Xóa tệp đã lưu" title="Xóa tệp đã lưu" hidden>${icon('trash',18)}</button>
+  </div>
+  <div id="audioStatus" role="status" class="muted"></div>
+  <div class="actions"><button id="soundReset" class="secondary">Mặc định</button><button class="primary" id="soundDone">Xong</button></div>
+ </div>`,true)
+ function tab(bg){
+   stopPreviews()
+   $('audioStatus').textContent=''
+   select($('ringTab'),!bg);select($('bedTab'),bg)
+   $('ringPanel').hidden=bg;$('bedPanel').hidden=!bg
+   refreshAudioPanel()
+ }
+ $('ringTab').onclick=()=>tab(false)
+ $('bedTab').onclick=()=>tab(true)
+ $('master').onclick=()=>{
+   cfg.sound=!cfg.sound
+   if(cfg.sound)enableSound()
+   else{previewBed=false;stopAlert();stopBed()}
+   applyAudio()
+ }
+ $('level').oninput=e=>{
+   const bg=$('ringPanel').hidden
+   cfg[bg?'ambientLevel':'ringLevel']=Number(e.target.value)
+   if(!Number(e.target.value)){
+     if(bg)previewBed=false
+     else stopAlert()
+   }
+   if(cfg.sound&&run)enableSound()
+   applyAudio()
+ }
+ for(const key of Object.keys(eventNames)){
+   const menu=$('tone-'+key)
+   for(const [tone,name] of Object.entries(soundNames))menu.add(new Option(name,tone))
+   for(let i=1;i<=5;i++)$('repeat-'+key).add(new Option(i+' lần',i))
+   const change=()=>{
+     if(playingAlert?.key===key)stopAlert()
+     cfg.alerts[key]={on:$('on-'+key).checked,tone:menu.value,repeat:Number($('repeat-'+key).value)}
+     if(run&&cfg.sound)enableSound()
+     applyAudio()
+   }
+   $('on-'+key).onchange=menu.onchange=$('repeat-'+key).onchange=change
+   $('try-'+key).onclick=()=>{
+     if(playingAlert?.preview&&playingAlert.key===key){stopAlert();return}
+     if(enableSound())playAlert(key,true)
+   }
+ }
+ function setAmbient(key){
+   if(cfg.sound)enableSound()
+   previewBed=false;cfg.ambient=key;applyAudio()
+ }
+ for(const b of content.querySelectorAll('[data-bed]'))b.onclick=()=>setAmbient(b.dataset.bed)
+ $('customBed').onclick=()=>setAmbient('custom')
+ $('tryBed').onclick=()=>{
+   if(!enableSound())return
+   previewBed=!previewBed
+   clearTimeout(bedPreviewTimer)
+   if(previewBed)bedPreviewTimer=setTimeout(()=>{previewBed=false;syncAudio();updatePlayers()},10000)
+   syncAudio();updatePlayers()
+ }
+ $('audioChoose').onclick=()=>$('audioFile').click()
+ $('audioFile').onchange=e=>{
+   const file=e.target.files[0];e.target.value=''
+   chooseSoundFile(file,$('ringPanel').hidden)
+ }
+ $('audioRemove').onclick=()=>removeSoundFile($('ringPanel').hidden)
+ $('soundReset').onclick=()=>{
+   stopAlert();previewBed=false;stopBed()
+   Object.assign(cfg,soundDefaults(),{sound:true})
+   enableSound();applyAudio()
+   $('audioStatus').textContent='Đã khôi phục cài đặt âm thanh. Các tệp của cậu vẫn được giữ.'
+ }
+ $('soundDone').onclick=()=>{stopPreviews();dialog.close()}
+ tab(false)
+ audioFilesReady.then(()=>{refreshAudioPanel();syncAudio()})
+}
+$('sound').onclick=soundPanel
+
 function openPanel(title,html,wide=false){
  $('heading').textContent=title;content.innerHTML=html;dialog.classList.toggle('wide',wide)
  if(!dialog.open)dialog.showModal()
@@ -1293,7 +1831,7 @@ function openPanel(title,html,wide=false){
 }
 $('close').onclick=()=>dialog.close()
 dialog.onclick=e=>{if(e.target===dialog){let r=dialog.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)dialog.close()}}
-dialog.onclose=()=>{if(dialog.open)return;silence();if(document.activeElement?.tagName==='BUTTON')document.activeElement.blur()}
+dialog.onclose=()=>{if(dialog.open)return;if($('soundPanel'))stopPreviews();if($('done'))stopAlert();if(document.activeElement?.tagName==='BUTTON')document.activeElement.blur()}
 function select(el,value){el.classList.toggle('chosen',value);el.setAttribute('aria-pressed',value)}
 function layout(){
  const active=!!run
@@ -1314,6 +1852,7 @@ function layout(){
 }
 let lastTime=''
 function draw(){
+ syncAudio()
  const down=(run?.mode||cfg.mode)==='down'
  let ms=down?Math.ceil(((run?.duration||cfg.duration)*1000-(run?.focus||0))/1000)*1000:run?.focus||0
  const text=fmt(Math.max(ms,0))
@@ -1386,6 +1925,7 @@ $('subject').onclick=()=>{
 $('settings').onclick=()=>{
  openPanel('Cài đặt',`
   <button class="link" id="lookLink">Giao diện ${icon('palette')}</button>
+  <button class="link" id="soundLink">Âm thanh ${icon('volume')}</button>
   <button class="link" id="zoneLink">Múi giờ ${icon('clock')}</button>
   <button class="link" id="transferLink">Xuất / nhập lịch sử ${icon('bars')}</button>
   <h3>Camera AI</h3>
@@ -1412,7 +1952,7 @@ $('settings').onclick=()=>{
   <h3>Phím tắt</h3>
   <p>Q · Đếm xuôi &nbsp; E · Đếm ngược<br>Space hoặc Enter · Bắt đầu, tạm dừng, tiếp tục<br>R · Đặt lại &nbsp; F · Toàn màn hình</p>
   <div class="actions"><button class="primary" id="ok">Xong</button></div>`)
- $('lookLink').onclick=appearance;$('zoneLink').onclick=zones;$('transferLink').onclick=transfer
+ $('lookLink').onclick=appearance;$('soundLink').onclick=soundPanel;$('zoneLink').onclick=zones;$('transferLink').onclick=transfer
  $('sleepSec').value=cfg.sleepSec
  $('sleepSec').onchange=()=>{
    tick();cfg.sleepSec=Number($('sleepSec').value);save();ignoreUntil=0;prepareEyes();cameraUI();draw()
@@ -1477,14 +2017,15 @@ function play(){
 function finish(completed=false,discard=false){
  if(!run)return
  const record={...run,end:Date.now()}
- clearInterval(interval);run=null;write('current',null);stopCamera()
+ clearInterval(interval);run=null;write('current',null)
+ previewBed=false;stopAlert();stopCamera()
  if(!discard&&record.focus>0){
    write('history',[record,...historyList()]);todayTotal()
  }
  layout()
  if(discard){dialog.close();toast('Đã đặt lại đồng hồ');return}
- if(completed)beep(3)
- openPanel(completed?'Hết giờ!':'Đã kết thúc phiên','<div class="summary">'+fmt(record.focus)+'</div><p id="result"></p><div class="row">Vắng mặt <b>'+fmt(record.away)+'</b></div><div class="row">Tạm nghỉ <b>'+fmt(record.rest)+'</b></div>'+(record.sleep?'<div class="row">Nhắm mắt lâu <b>'+fmt(record.sleep)+'</b></div>':'')+'<div class="actions"><button class="primary" id="done">'+(completed&&cfg.sound?'Tắt chuông và đóng':'Xong')+'</button></div>')
+ const ringing=completed&&playAlert('end')
+ openPanel(completed?'Hết giờ!':'Đã kết thúc phiên','<div class="summary">'+fmt(record.focus)+'</div><p id="result"></p><div class="row">Vắng mặt <b>'+fmt(record.away)+'</b></div><div class="row">Tạm nghỉ <b>'+fmt(record.rest)+'</b></div>'+(record.sleep?'<div class="row">Nhắm mắt lâu <b>'+fmt(record.sleep)+'</b></div>':'')+'<div class="actions"><button class="primary" id="done">'+(ringing?'Tắt chuông và đóng':'Xong')+'</button></div>')
  $('result').textContent=record.focus?'Đã lưu phiên học · '+record.subject:'Chưa có thời gian học để lưu.'
  $('done').onclick=()=>dialog.close()
 }
@@ -1516,6 +2057,7 @@ function positiveLabel(){
   return cfg.detection==='desk'?'Đang ở bàn':'Đã thấy mặt'
 }
 function cameraUI(){
+ syncAudio()
  const active=cam!=='off'
  $('camera').setAttribute('aria-checked',active)
  $('camText').textContent=cam==='loading'?'Đang mở…':cam==='ready'?(cfg.detection==='desk'?'Học tại bàn':'Khuôn mặt'):'Đang tắt'
@@ -1629,7 +2171,7 @@ document.addEventListener('visibilitychange',()=>{
  if(cam!=='off'){clearPresence();cameraUI()}
  if(run)write('current',run)
 })
-window.addEventListener('pagehide',()=>{tick();if(run){run.paused=true;write('current',run)}stopCamera()})
+window.addEventListener('pagehide',()=>{tick();if(run){run.paused=true;write('current',run)}previewBed=false;stopAlert();stopCamera()})
 window.addEventListener('pageshow',()=>{stamp=Date.now();layout()})
 document.addEventListener('keydown',e=>{
  if(dialog.open||e.ctrlKey||e.altKey||e.metaKey||e.repeat)return
