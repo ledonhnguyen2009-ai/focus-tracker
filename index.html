@@ -10,7 +10,7 @@
 *{box-sizing:border-box}
 :root{--accent:#ffcfaa;--glass:#151a35a8;--edge:1px solid #ffffff30;--soft:#c6cbe3;color-scheme:dark;font-family:"Be Vietnam Pro",Arial,sans-serif;color:#fff9f3;background:#0e142c}
 body{margin:0;min-height:100svh;display:flex;flex-direction:column;isolation:isolate}
-canvas{width:100%;height:100%;position:fixed;inset:0;z-index:-1}
+
 button,input,select{font:inherit;color:inherit}
 button,i,em,.tools,.brand,nav,#controls,#choices,.pill,.camera,header,.title,.row,.dock,.actions{display:flex;align-items:center;justify-content:center}
 button{background:transparent;border:none;cursor:pointer;gap:9px;font-weight:500;transition:background .18s,transform .18s,color .18s;border-radius:12px;padding:0}
@@ -155,14 +155,128 @@ label input{width:100%;margin-top:8px}
 #monitor video{object-fit:contain;background:#090f21}
 #content .row select{max-width:55%}
 @media(max-width:700px){#monitor{margin-top:-26px}#camText{white-space:normal}}
+/* Wall time and display preferences */
+#scene{width:100%;height:100%;position:fixed;inset:0;z-index:-1}
+#time,.brand,#now{color:var(--ink)}
+.darkInk:not(.light) #time,.darkInk:not(.light) .brand,.darkInk:not(.light) #now{text-shadow:0 1px 6px #ffffffb3,0 0 25px #ffffff75}
+.light #time b,.light .brand svg,.light nav .current{color:#77522e}
+.light nav .current:after{background:#77522e}
+.light nav button,.light .tools .icon,.light #city{color:#273651}
+.light .tools .icon{border-color:#15255038;background:#1427470d}
+.light .pill,.light #choices button,.light .round{background-color:#1a2542de}
+.light .pill .chosen,.light #choices .chosen{background-color:#353c57}
+.light:not(.darkInk) #time,.light:not(.darkInk) .brand,.light:not(.darkInk) #now{text-shadow:0 1px 9px #12172ccc}
+.tools #zone{border:none;background:none;flex-direction:column;gap:1px;align-items:end;margin-right:8px;line-height:1.35}
+#now{font-size:1.04rem;font-weight:600;font-variant-numeric:tabular-nums;letter-spacing:.015em}
+#city{color:var(--soft);font-size:.74rem;font-weight:400;max-width:120px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#tz{width:100%;margin-top:10px}
+#awake{font-size:.91rem;color:var(--accent);background:#11162fd9;padding:10px 20px;border-radius:22px;margin-top:12px;border:var(--edge)}
+#monitor small{display:block;color:#c8cfe9;margin-top:5px;font-size:.76rem}
+#notice{flex-wrap:wrap;padding:8px 16px;line-height:1.5}
+#content .muted,.muted{font-size:.816rem;line-height:1.55;color:var(--soft)}
+#content .tags button{padding:9px 13px;font-size:.92rem}
+#content h3:first-child{margin-top:2px}
+#content .link{color:var(--accent);justify-content:space-between;width:100%;padding:11px 0;border-radius:0;border-bottom:var(--edge)}
+#content button:disabled{opacity:.39}
+.themes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.themes button{display:flex;flex-direction:column;border:1px solid #ffffff21;border-radius:14px;padding:5px 5px 10px;font-size:.83rem;gap:8px}
+.themes button.chosen{border-color:var(--accent);color:var(--accent);background:#ffffff0a}
+.sample{display:grid;place-items:center;aspect-ratio:1.65;width:100%;border-radius:9px;overflow:hidden;font-size:1.52rem;font-weight:600}
+.miniScene{width:100%;height:100%;object-fit:fill}
+.colors label{padding:9px 10px 9px 14px;flex:1;border:var(--edge);border-radius:14px;display:flex;align-items:center;justify-content:space-between;gap:4px;font-size:.91rem}
+.colors input{width:38px;height:34px;margin:0;padding:0;border:0;background:none;cursor:pointer}
+.colors input::-webkit-color-swatch{border:var(--edge);border-radius:9px}
+.dateTools{display:flex;gap:8px;margin-bottom:19px}
+.dateTools .secondary{padding:7px 13px}
+.dateTools button:not(#backToday){font-size:1.38rem;line-height:1}
+.dateTools input{flex:1;min-width:0;width:100%;text-align:center;font-size:.94rem;padding:8px}
+#backToday{font-size:.84rem;color:var(--accent)}
+.statSummary{display:flex;align-items:center;justify-content:space-between;font-variant-numeric:tabular-nums;gap:8px}
+.statSummary small{font-size:.82rem;line-height:1.6;color:var(--soft)}
+.statSummary>div:last-child{text-align:right}
+.statSummary strong{display:block;margin-top:4px;font-weight:500}
+.chart{height:145px}
+.chart .bar{padding:6px 0;min-width:0;font-weight:400}
+.column{display:block;background:#919ad0;width:53%;min-height:3px;border-radius:6px}
+.bar[aria-pressed=true]{color:var(--accent);background:#ffffff09}
+.bar[aria-pressed=true] .column{background:var(--accent)}
+.group{background:#ffffff06;border:var(--edge);border-radius:16px;padding:0 16px;margin-top:9px;font-variant-numeric:tabular-nums}
+.group summary{list-style:none;cursor:pointer;padding:15px 0}
+.group summary::-webkit-details-marker{display:none}
+.group .row{margin:0;gap:9px;font-size:.91rem}
+.group .row strong{flex:1;overflow-wrap:anywhere;font-weight:500}
+.group .row b{font-weight:500;white-space:nowrap}
+.group .row small{font-size:.8rem}
+.group[open] svg{transform:rotate(180deg)}
+.group .session{font-size:.86rem;line-height:1.55}
+.progress{height:5px;background:#ffffff17;margin-top:10px;border-radius:4px;overflow:hidden}
+.progress div{height:100%;border-radius:4px;background:var(--accent)}
+.group:nth-child(3n+2) .progress div{background:#9de1d4}
+.group:nth-child(3n+3) .progress div{background:#b4b7ff}
+#transfer,#importData{width:100%;font-size:.85rem}
+#importStatus{color:var(--accent);font-size:.9rem}
+@media(max-width:1100px){header{padding-inline:3%}nav{gap:20px}.tools{gap:6px}#city{max-width:90px}}
+@media(min-width:701px) and (max-width:910px){
+ nav{position:static;transform:none;gap:15px}nav button{font-size:.89rem}
+ .brand{font-size:1.05rem;gap:6px}.brand svg{width:30px}
+ .tools .icon{width:36px;height:36px}
+}
+@media(max-width:700px){
+ .tools{position:static}
+ .tools #zone{position:absolute;right:5%;top:64px;width:auto;height:46px;margin:0}
+ nav{left:5%;transform:none;gap:22px}
+ #city{max-width:110px;font-size:.72rem}
+ #now{font-size:.97rem}
+ #clock{padding-top:24px}
+ #monitor{margin-top:-12px}
+ #notice{font-size:.82rem;max-width:92vw}
+ .group{padding:0 10px}
+ .group .row{font-size:.84rem;gap:6px}
+ .group .row small,.group .session{font-size:.75rem}
+ .dateTools{gap:5px}.dateTools .secondary{padding:7px 10px}
+ .statSummary small{font-size:.75rem}
+ .statSummary strong{font-size:.9rem}
+ .themes{gap:6px}
+ .themes button{font-size:.77rem}
+ .colors label{padding:5px 8px;font-size:.82rem}
+ .title{margin-bottom:15px}
+}
+@media(max-width:385px){
+ .brand{font-size:1rem;gap:5px}.brand svg{width:26px}.tools .icon{width:34px;height:34px}
+ nav{gap:15px}nav button{gap:4px;font-size:.85rem}
+ .dateTools .secondary{padding-inline:7px}
+ .dateTools input{font-size:.82rem;padding:5px}
+ #backToday{font-size:.75rem}
+ .chart .bar{font-size:.67rem}
+ .themes button{font-size:.7rem}
+ .statSummary small{font-size:.71rem}
+ .statSummary .summary{font-size:1.43rem}
+}
+@media(max-width:340px){
+ nav svg{display:none}.themes{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .dateTools{flex-wrap:wrap}
+ .pill button{padding:0 9px}
+ #choices button{padding:0 5px}
+}
+#notice{gap:2px 16px}
+#notice span{white-space:nowrap}
+#notice span+span:before{content:"·";margin-right:16px;opacity:.65}
+.light .pill .chosen{background-color:#5d647a}
+@media(max-width:600px){
+ #notice{column-gap:12px;border-radius:21px}
+ #notice span+span:before{display:none}
+ #notice span:nth-child(3){flex-basis:100%;color:var(--accent)}
+}
 </style>
 </head>
 <body>
-<canvas aria-hidden="true"></canvas>
+<canvas id="scene" aria-hidden="true"></canvas>
 <header>
  <div class="brand"><svg width="36" height="36" viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="3.6" stroke-linecap="round"><path d="M31 13A14 14 0 1 1 23 5M18 11a7 7 0 1 0 7 7M18 18 31 5"/></svg>Focus Tracker</div>
  <nav><button id="home" class="current" data-icon="timer">Đồng hồ</button><button id="stats" data-icon="bars">Thống kê</button></nav>
- <div class="tools"><button id="sound" class="icon" title="Chuông báo" aria-label="Chuông báo"></button><button class="icon" id="settings" data-icon="gear" title="Cài đặt" aria-label="Cài đặt"></button></div>
+ <div class="tools">
+ <button id="zone" aria-label="Giờ hiện tại và múi giờ"><time id="now"></time><span id="city"></span></button>
+ <button class="icon" id="look" data-icon="palette" title="Giao diện" aria-label="Giao diện"></button><button id="sound" class="icon" title="Chuông báo" aria-label="Chuông báo"></button><button class="icon" id="settings" data-icon="gear" title="Cài đặt" aria-label="Cài đặt"></button></div>
 </header>
 <main>
  <section id="clock" aria-label="Đồng hồ học tập">
@@ -176,6 +290,7 @@ label input{width:100%;margin-top:8px}
     <button data-min="25">25 phút</button><button data-min="50">50 phút</button><button data-min="90">90 phút</button><button id="custom" data-icon="edit">Tùy chỉnh</button>
   </div>
   <div id="notice" hidden></div>
+  <button id="awake" hidden>Tôi đang thức · Đếm tiếp</button>
   <div id="controls">
     <button class="round" id="reset" data-icon="reset" aria-label="Đặt lại" title="Đặt lại (R)"></button>
     <button class="primary" id="play" data-icon="play">Bắt đầu</button>
@@ -183,7 +298,7 @@ label input{width:100%;margin-top:8px}
     <button class="round" hidden id="finish" data-icon="stop" aria-label="Kết thúc và lưu" title="Kết thúc và lưu"></button>
   </div>
  </section>
- <aside id="monitor" hidden><video muted playsinline autoplay></video><div id="cameraStatus"></div><button id="hideCam" class="icon" aria-label="Ẩn khung hình" data-icon="x"></button></aside>
+ <aside id="monitor" hidden><video muted playsinline autoplay></video><div id="cameraStatus"><span id="person"></span><small id="eyeInfo" hidden></small></div><button id="hideCam" class="icon" aria-label="Ẩn khung hình" data-icon="x"></button></aside>
  <div class="dock">
    <button id="subject"><i data-icon="book"></i><span><small>Môn học</small><strong id="subjectLabel">Tự học</strong></span><em data-icon="chevron"></em></button>
    <div class="camera"><button id="preview" title="Xem camera" aria-label="Bật camera" data-icon="camera"></button><button role="switch" aria-checked="false" id="camera"><span><small>Camera AI</small><strong id="camText">Đang tắt</strong></span><span class="toggle"></span></button></div>
@@ -303,6 +418,7 @@ let resizeId
 window.addEventListener('resize',()=>{clearTimeout(resizeId);resizeId=setTimeout(drawLake,150)})
 drawLake()
 
+
 </script>
 <script>
 // The model sees only the frame drawn here. No frames or masks go into storage.
@@ -379,11 +495,91 @@ async function createDetector(kind){
   }
 }
 
+// Eye closure is only a proxy. Never use missing landmarks, stillness or
+// a downward head pose as evidence of sleep during desk work.
+const visionBase='https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.22-rc.20250304/'
+const eyeModel='https://storage.googleapis.com/mediapipe-models/face_landmarker/face_landmarker/float16/1/face_landmarker.task'
+async function makeEyeDetector(){
+ const [{FaceLandmarker,FilesetResolver},response]=await Promise.all([
+   import(visionBase+'vision_bundle.mjs'),
+   fetch(eyeModel,{credentials:'omit',integrity:'sha256-ZBhOIpsmMQe8K4BMZiXbE0H/K7cxh0sLzC/mVE4Lyf8='})
+ ])
+ if(!response.ok)throw Error('Eye model unavailable')
+ const files=await FilesetResolver.forVisionTasks(visionBase+'wasm')
+ return FaceLandmarker.createFromOptions(files,{
+   baseOptions:{modelAssetBuffer:new Uint8Array(await response.arrayBuffer()),delegate:'CPU'},
+   runningMode:'IMAGE',numFaces:1,outputFaceBlendshapes:true,outputFacialTransformationMatrixes:true
+ })
+}
+function eyeState(result){
+ const points=result.faceLandmarks[0],m=result.facialTransformationMatrixes[0]?.data
+ const scores=result.faceBlendshapes[0]?.categories
+ if(!points||!m||!scores)return 'unknown'
+ const pitch=Math.atan2(m[6],m[10])*180/Math.PI
+ const yaw=Math.asin(-m[2])*180/Math.PI
+ const width=points[263].x-points[33].x
+ const left=scores.find(c=>c.categoryName==='eyeBlinkLeft')?.score
+ const right=scores.find(c=>c.categoryName==='eyeBlinkRight')?.score
+ if(![width,yaw,pitch].every(Number.isFinite)||width<.085||Math.abs(yaw)>28||Math.abs(pitch)>24)return 'unknown'
+ if(left<.36&&right<.36)return 'open'
+ if(left>.61&&right>.61&&pitch<19)return 'closed'
+ return 'unknown'
+}
+let eyeModelPromise,eyeNet,eyeLoad=0,eyeAvailable='off',lastEye=0
+let closedSince=null,openHits=0,asleep=false,ignoreUntil=0,eyeLabel='unknown'
+function resetEyes(){
+ closedSince=null;openHits=0;asleep=false;lastEye=0;eyeLabel='unknown'
+}
+function eyesUnavailable(){
+ eyeAvailable='error';eyeNet=null;eyeModelPromise=null;resetEyes()
+ toast('Chưa kiểm tra được mắt. Camera vẫn nhận diện người ở bàn.')
+}
+async function prepareEyes(){
+ const token=++eyeLoad
+ eyeAvailable='off';eyeNet=null;resetEyes()
+ if(!cfg.sleepSec||cam==='off'||!stream)return
+ eyeAvailable='loading'
+ try{
+   eyeModelPromise??=makeEyeDetector()
+   const model=await eyeModelPromise
+   if(token!==eyeLoad)return
+   eyeNet=model;eyeAvailable='ready'
+ }catch{if(token===eyeLoad)eyesUnavailable()}
+}
+function observeEyes(value,now){
+ if(now-lastEye>2500){closedSince=null;openHits=0}
+ lastEye=now;eyeLabel=value
+ if(value==='closed'&&now>=ignoreUntil){
+   closedSince??=now
+   if(now-closedSince>=cfg.sleepSec*1000)asleep=true
+ }else closedSince=null
+ openHits=value==='open'?openHits+1:0
+ if(openHits>=2)asleep=false
+}
+function checkEyes(now){
+ if(!run||run.paused||!eyeNet||!cfg.sleepSec)return
+ if(!found){
+   closedSince=null;openHits=0;eyeLabel='unknown'
+   if(now>=graceEnd())resetEyes()
+   return
+ }
+ if(now-lastEye<650)return
+ try{observeEyes(eyeState(eyeNet.detect(video)),now)}
+ catch{eyesUnavailable()}
+}
+function sleepHint(){
+ if(asleep)return 'Có thể đang ngủ · Đã tự dừng'
+ if(closedSince!==null&&lastEye-closedSince>=2000)
+   return 'Mắt đang nhắm · Dừng sau '+Math.max(1,Math.ceil(cfg.sleepSec-(lastEye-closedSince)/1000))+' giây'
+ return ''
+}
+
 </script>
 <script>
 'use strict'
 const $=id=>document.getElementById(id)
 const paths={
+ palette:'M12 2a10 10 0 1 0 0 20h1a2 2 0 0 0 1.7-3c-1-2.1-.6-4 2.4-4H19c2.1 0 3-1.3 3-3.4C22 6.5 17.7 2 12 2ZM7 10a.65.65 0 1 0 0 .01M10 6.8a.65.65 0 1 0 0 .01M15 7a.65.65 0 1 0 0 .01M6.7 14.5a.65.65 0 1 0 0 .01',
  timer:'M10 2h4M12 5a8.5 8.5 0 1 0 .01 0M12 9v5l3 1M18 7l2-2',
  clock:'M12 2a10 10 0 1 0 .01 0M12 6v6l4 2',
  bars:'M4 20v-7m7 7V4m7 16V9',
@@ -410,17 +606,163 @@ function toast(msg){$('toast').textContent=msg;$('toast').hidden=false;clearTime
 const prefix='focus.v2.'
 function read(k,f){try{return JSON.parse(localStorage.getItem(prefix+k))??f}catch{return f}}
 function write(k,v){try{localStorage.setItem(prefix+k,JSON.stringify(v))}catch{toast('Không thể lưu trên trình duyệt này. Hãy giữ trang mở.')}}
-const cfg={sound:true,mode:'down',duration:1500,subject:'Tự học',grace:5,speed:3,detection:'desk',...read('settings',{})}
+const cfg={sound:true,mode:'down',duration:1500,subject:'Tự học',grace:5,speed:3,detection:'desk',zone:'',look:'lake',bg:'',ink:'',sleepSec:15,...read('settings',{})}
 const save=()=>write('settings',cfg)
 let run=read('current',null),interval,stamp,checkpoint=0
 let cam='off',found=false,missed=null,showPreview=true,stream,detector,generation=0,scanId,lastFrame,lastFresh
 const pad=v=>String(v).padStart(2,'0')
 const fmt=ms=>{let s=Math.floor(ms/1000);return [Math.floor(s/3600),Math.floor(s/60)%60,s%60].map(pad).join(':')}
 const duration=ms=>{const s=Math.floor(ms/1000),m=Math.floor(s/60),h=Math.floor(m/60);return h?h+' giờ '+m%60+' phút':m?m+' phút':s?s+' giây':'0 phút'}
-const sameDay=(x,y)=>new Date(x).toDateString()===new Date(y).toDateString()
+// Derive local dates from each timestamp. Calendar days can be 23 or 25
+// hours long. Cached boundaries also keep the running clock inexpensive.
 function historyList(){return read('history',[])}
-let total=0,day
-function todayTotal(){day=Date.now();total=historyList().filter(r=>sameDay(r.end,day)).reduce((s,r)=>s+r.focus,0)}
+let day,dayStart,dayEnd,total,zone,dateFormat,clockFormat,zoneCaption
+const starts=new Map()
+const places=[
+ ['Asia/Ho_Chi_Minh','Việt Nam · TP.HCM / Hà Nội','Việt Nam'],['Asia/Bangkok','Thái Lan · Bangkok'],['Asia/Tokyo','Nhật Bản · Tokyo'],['Asia/Seoul','Hàn Quốc · Seoul'],['Asia/Shanghai','Trung Quốc · Bắc Kinh'],['Asia/Taipei','Đài Loan · Đài Bắc'],['Asia/Singapore','Singapore'],['Asia/Manila','Philippines · Manila'],['Asia/Kolkata','Ấn Độ · New Delhi'],['Asia/Dubai','UAE · Dubai'],['Australia/Sydney','Úc · Sydney'],['Australia/Perth','Úc · Perth'],['Pacific/Auckland','New Zealand · Auckland'],['Europe/London','Anh · London'],['Europe/Paris','Pháp · Paris'],['Europe/Berlin','Đức · Berlin'],['Europe/Moscow','Nga · Moscow'],['America/New_York','Mỹ · New York'],['America/Chicago','Mỹ · Chicago'],['America/Denver','Mỹ · Denver'],['America/Los_Angeles','Mỹ · Los Angeles'],['America/Toronto','Canada · Toronto'],['America/Vancouver','Canada · Vancouver'],['America/Sao_Paulo','Brazil · São Paulo'],['UTC','UTC']
+]
+function makeZone(id){
+ const local=Intl.DateTimeFormat().resolvedOptions().timeZone||'UTC'
+ try{
+   zone=id||local
+   dateFormat=new Intl.DateTimeFormat('sv-SE',{timeZone:zone,year:'numeric',month:'2-digit',day:'2-digit'})
+ }catch{return makeZone('')}
+ const city=places.find(p=>p[0]===zone||(zone==='Asia/Saigon'&&p[0]==='Asia/Ho_Chi_Minh'))
+ zoneCaption=city?.[2]||city?.[1].split(' · ').pop()||zone.split('/').pop().replaceAll('_',' ')
+ clockFormat=new Intl.DateTimeFormat('en-GB',{timeZone:zone,hourCycle:'h23',hour:'2-digit',minute:'2-digit',second:'2-digit'})
+ starts.clear()
+ $('city').textContent=zoneCaption
+}
+const dayKey=t=>dateFormat.format(t)
+const shiftDay=(key,n)=>new Date(Date.parse(key+'T00:00:00Z')+n*86400000).toISOString().slice(0,10)
+function startOf(key){
+ if(!starts.has(key)){
+   const mid=Date.parse(key+'T00:00:00Z')
+   let lo=mid-86400000,hi=mid+86400000
+   while(hi-lo>1){
+     const m=Math.floor((hi+lo)/2)
+     if(dayKey(m)<key)lo=m
+     else hi=m
+   }
+   starts.set(key,hi)
+ }
+ return starts.get(key)
+}
+function todayTotal(){
+ day=dayKey(Date.now());dayStart=startOf(day);dayEnd=startOf(shiftDay(day,1))
+ total=historyList().reduce((s,r)=>s+(sliceDay(r,dayStart,dayEnd)?.focus||0),0)
+}
+function refreshToday(){
+ const now=Date.now()
+ if(now<dayStart||now>=dayEnd)todayTotal()
+ const focus=run?(run.start>=dayStart?run.focus:sliceDay(run,dayStart,dayEnd)?.focus||0):0
+ const label=duration(total+focus)
+ if($('todayTime').textContent!==label)$('todayTime').textContent=label
+}
+function wallClock(){
+ const t=Date.now()
+ $('now').textContent=clockFormat.format(t)
+ $('zone').title='Đổi múi giờ · '+zone+' · '+dayKey(t).split('-').reverse().join('/')
+ refreshToday()
+}
+function zones(){
+ openPanel('Múi giờ',`<p id="timeHere"></p><label for="tz">Quốc gia hoặc thành phố</label>
+ <select id="tz"></select><p>Đồng hồ và thống kê theo ngày dùng chung múi giờ. Đổi múi giờ vẫn giữ nguyên thời gian đã học.</p>
+ <div class="actions"><button class="primary" id="useZone">Áp dụng</button></div>`)
+ const select=$('tz')
+ select.add(new Option('Tự động · Theo thiết bị',''))
+ const all=[...places]
+ const ids=new Set(all.map(p=>p[0]))
+ for(const name of Intl.supportedValuesOf?.('timeZone')||[])if(!ids.has(name))all.push([name,name.replaceAll('_',' ')])
+ for(const [name,label] of all)select.add(new Option(label,name))
+ select.value=cfg.zone
+ select.onchange=()=>{
+   const text=new Intl.DateTimeFormat('vi-VN',{timeZone:select.value||undefined,weekday:'long',day:'numeric',month:'long',hour:'2-digit',minute:'2-digit',timeZoneName:'shortOffset'}).format(Date.now())
+   $('timeHere').textContent=text
+ }
+ select.onchange()
+ $('useZone').onclick=()=>{cfg.zone=select.value;save();makeZone(cfg.zone);todayTotal();wallClock();dialog.close()}
+}
+// Keep adjacent intervals together. This records time buckets only, never
+// video, landmarks or individual scans. Older records have just totals.
+function appendSpan(r,type,a,b){
+ if(b<=a)return
+ r[type]=(r[type]||0)+(b-a)
+ if(!r.spans)return
+ const last=r.spans.at(-1)
+ if(last&&last[2]===type&&last[1]===a)last[1]=b
+ else r.spans.push([a,b,type])
+}
+function sliceDay(r,start,end){
+ const until=r.end??Date.now()
+ if(until<start||r.start>=end)return null
+ if(!r.spans)return until>=start&&until<end?r:null
+ if(r.start>=start&&until<end)return r
+ const s={subject:r.subject,focus:0,away:0,rest:0,sleep:0,start:Infinity,end:0,spans:true}
+ for(const [a,b,type] of r.spans){
+   const left=Math.max(a,start),right=Math.min(b,end)
+   if(right>left){
+     s[type]+=right-left
+     s.start=Math.min(s.start,left);s.end=Math.max(s.end,right)
+   }
+ }
+ return s.end?s:null
+}
+const looks={
+ lake:['Hồ đêm','#fff9f3','#ffcfaa','#0e142c','none'],
+ jade:['Rừng ngọc','#eafff9','#93efce','#0d343d','hue-rotate(-75deg) saturate(.85)'],
+ sunset:['Hoàng hôn','#fff4ea','#ffcd92','#411d36','hue-rotate(88deg) saturate(1.12)'],
+ frost:['Sương lam','#eaf6ff','#aadfff','#183455','saturate(.35) hue-rotate(-22deg)'],
+ paper:['Trang giấy','#303d54','#ffd69e','#f5efe3','none'],
+ ink:['Mực đen','#f3f3fa','#c5befa','#111521','none']
+}
+function luminance(hex){
+ const [r,g,b]=hex.slice(1).match(/../g).map(v=>{const x=parseInt(v,16)/255;return x<=.04045?x/12.92:((x+.055)/1.055)**2.4})
+ return .2126*r+.7152*g+.0722*b
+}
+function applyLook(){
+ const [,ink,accent,base,filter]=looks[cfg.look]||looks.lake
+ const root=document.documentElement,canvas=$('scene')
+ const color=cfg.ink||ink,bg=cfg.bg||base,flat=!!cfg.bg||['ink','paper'].includes(cfg.look)
+ root.style.setProperty('--ink',color)
+ root.style.setProperty('--accent',accent)
+ root.style.backgroundColor=bg
+ document.querySelector('meta[name=theme-color]').content=bg
+ root.classList.toggle('light',flat&&luminance(bg)>.35)
+ root.classList.toggle('darkInk',luminance(color)<.37)
+ canvas.style.filter=filter
+ canvas.style.visibility=flat?'hidden':'visible'
+}
+function appearance(){
+ openPanel('Giao diện',`
+  <div class="themes" id="themes"></div>
+  <div class="row colors"><label>Màu nền<input type="color" id="bg" aria-label="Màu nền trơn"></label><label>Màu chữ<input type="color" id="ink" aria-label="Màu chữ đồng hồ"></label></div>
+  <p class="muted" id="contrast"></p>
+  <div class="actions"><button class="secondary" id="defaultLook">Mặc định</button><button id="doneLook" class="primary">Xong</button></div>`)
+ function preset(key){cfg.look=key;cfg.bg=cfg.ink='';updateLook();save()}
+ function updateLook(){
+   applyLook()
+   const [,ink,,base]=looks[cfg.look]
+   $('bg').value=cfg.bg||base
+   $('ink').value=cfg.ink||ink
+   $('themes').querySelectorAll('button').forEach(b=>select(b,!cfg.bg&&b.dataset.look===cfg.look))
+   const a=luminance(cfg.bg||base),b=luminance(cfg.ink||ink)
+   $('contrast').textContent=(Math.max(a,b)+.05)/(Math.min(a,b)+.05)<3?'Màu chữ gần với nền. Chọn màu tương phản hơn để dễ đọc.':'Chọn màu nền để dùng nền trơn. Màu chữ áp dụng cho đồng hồ, giờ hiện tại và tên ứng dụng.'
+ }
+ for(const [id,[title,ink,,base,filter]] of Object.entries(looks)){
+   const btn=document.createElement('button');btn.dataset.look=id
+   btn.innerHTML=`<span class="sample" style="background:${base};color:${ink}">${['paper','ink'].includes(id)?'Aa':'<canvas width="216" height="132" class="miniScene" style="filter:'+filter+'"></canvas>'}</span>${title}`
+   btn.querySelector("canvas")?.getContext("2d").drawImage($("scene"),0,0,216,132)
+   btn.onclick=()=>preset(id);$('themes').append(btn)
+ }
+ for(const k of ['bg','ink']){
+   $(k).oninput=e=>{cfg[k]=e.target.value;updateLook();save()}
+ }
+ $('defaultLook').onclick=()=>preset('lake')
+ $('doneLook').onclick=()=>dialog.close()
+ updateLook()
+}
+
 function setSound(){
  $('sound').innerHTML=icon(cfg.sound?'volume':'mute',21)
  $('sound').title=cfg.sound?'Tắt chuông báo':'Bật chuông báo'
@@ -449,7 +791,7 @@ function openPanel(title,html,wide=false){
 }
 $('close').onclick=()=>dialog.close()
 dialog.onclick=e=>{if(e.target===dialog){let r=dialog.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)dialog.close()}}
-dialog.onclose=()=>{silence();if(document.activeElement?.tagName==='BUTTON')document.activeElement.blur()}
+dialog.onclose=()=>{if(dialog.open)return;silence();if(document.activeElement?.tagName==='BUTTON')document.activeElement.blur()}
 function select(el,value){el.classList.toggle('chosen',value);el.setAttribute('aria-pressed',value)}
 function layout(){
  const active=!!run
@@ -480,18 +822,21 @@ function draw(){
  }
  const title=run?text+' · '+run.subject+' • Focus Tracker':'Focus Tracker'
  if(document.title!==title)document.title=title
- if(!sameDay(day,Date.now()))todayTotal()
- $('todayTime').textContent=duration(total+(run?.focus||0))
+ refreshToday()
+ $('awake').hidden=!run||run.paused||!asleep||!found
  if(!run){$('notice').textContent='Bấm bắt đầu để tính giờ';return}
  let state=down?'Đang đếm ngược':'Đang đếm xuôi'
  if(run.paused)state='Đã tạm dừng'
  else if(cam==='loading')state='Đang chuẩn bị camera…'
+ else if(cam==='ready'&&found&&sleepHint())state=sleepHint()
  else if(cam==='ready'&&!found){
    const left=Math.ceil((graceEnd()-Date.now())/1000)
    state=left>0?'Chờ nhận diện · '+left+' giây':confirmations?'Đang xác nhận…':'Vắng mặt · Đã tự dừng'
  }else if(cam==='ready')state=positiveLabel()+' · Đang tính giờ'
  if($('live').textContent!==state)$('live').textContent=state
- $('notice').textContent='Vắng mặt '+fmt(run.away)+'　·　Nghỉ '+fmt(run.rest)
+ const summary='<span>Vắng mặt '+fmt(run.away)+'</span><span>Nghỉ '+fmt(run.rest)+'</span>'+(run.sleep?'<span>Nhắm mắt '+fmt(run.sleep)+'</span>':'')
+ if($('notice').innerHTML!==summary)$('notice').innerHTML=summary
+
 }
 function choose(mode,sec=cfg.duration){if(run)return;cfg.mode=mode;cfg.duration=sec;save();layout()}
 $('down').onclick=()=>choose('down')
@@ -505,17 +850,43 @@ $('custom').onclick=()=>{
   choose('down',n);dialog.close()
  }
 }
+const subjects=[
+ ['Môn học',['Tự học','Toán','Vật lý','Hóa học','Tiếng Anh','Ngữ văn','Sinh học','Lịch sử','Địa lý','Tin học','Công nghệ','GD kinh tế và pháp luật','GDCD','GDQP-AN','Thể dục','Âm nhạc','Mỹ thuật']],
+ ['Luyện thi',['ĐGNL','Phân tích số liệu','Tư duy khoa học','Đọc hiểu','TSA','IELTS','TOEIC','SAT']]
+]
 $('subject').onclick=()=>{
  if(run)return
- openPanel('Chọn môn học','<div class="tags" id="tags"></div><form id="add" class="row"><input id="other" maxlength="24" required placeholder="Môn khác" aria-label="Tên môn học"><button class="primary">Chọn</button></form>')
- function set(v){if(!v)return;cfg.subject=v;save();layout();dialog.close()}
- for(const name of new Set(['Tự học','Toán','Vật lý','Hóa học','Tiếng Anh','Ngữ văn','Sinh học','ĐGNL',cfg.subject])){
-   const b=document.createElement('button');b.textContent=name;select(b,name===cfg.subject);b.onclick=()=>set(name);$('tags').append(b)
+ openPanel('Chọn môn học','<div id="groups"></div><form id="add" class="row"><input id="other" maxlength="36" required placeholder="Thêm môn khác…" aria-label="Tên môn học"><button class="primary">Chọn</button></form>',true)
+ const known=new Set(subjects.flatMap(g=>g[1]))
+ const extra=[...new Set([cfg.subject,...(cfg.extra||[]),...historyList().map(r=>r.subject)])].filter(n=>!known.has(n)).slice(0,12)
+ function set(name){
+   if(!name)return
+   cfg.subject=name
+   if(!known.has(name))cfg.extra=[name,...extra.filter(n=>n!==name)].slice(0,12)
+   save();layout();dialog.close()
  }
- $('add').onsubmit=e=>{e.preventDefault();set($('other').value.trim())}
+ for(const [title,names] of [...subjects,['Môn của cậu',extra]]){
+   if(!names.length)continue
+   const heading=document.createElement('h3'),tags=document.createElement('div')
+   heading.textContent=title;tags.className='tags'
+   for(const name of names){
+     const b=document.createElement('button');b.textContent=name;select(b,name===cfg.subject);b.onclick=()=>set(name);tags.append(b)
+   }
+   $('groups').append(heading,tags)
+ }
+ $('add').onsubmit=e=>{
+   e.preventDefault()
+   const name=$('other').value.trim().replace(/\s+/g,' ').normalize()
+   set([...known,...extra].find(n=>n.toLocaleLowerCase('vi')===name.toLocaleLowerCase('vi'))||name)
+ }
 }
+
 $('settings').onclick=()=>{
  openPanel('Cài đặt',`
+  <button class="link" id="lookLink">Giao diện ${icon('palette')}</button>
+  <button class="link" id="zoneLink">Múi giờ ${icon('clock')}</button>
+  <button class="link" id="transferLink">Xuất / nhập lịch sử ${icon('bars')}</button>
+  <h3>Camera AI</h3>
   <label class="row">Nhận diện<select id="detection">
     <option value="desk">Học tại bàn</option>
     <option value="face">Chỉ khuôn mặt</option>
@@ -530,10 +901,20 @@ $('settings').onclick=()=>{
     <option value="5">5 lần/giây</option>
   </select></label>
   <p>Nếu rời bàn quá thời gian chờ, đồng hồ tự dừng và ghi nhận thời gian vắng. Đồng hồ chạy lại khi cậu quay về. Khi bật AI, hãy giữ tab này ở phía trước.</p>
-  <p>AI chạy trên thiết bị và chỉ kiểm tra sự hiện diện. Hình ảnh không được lưu hay gửi đi.</p>
+  <label class="row">Dừng khi nhắm mắt<select id="sleepSec">
+    <option value="0">Tắt</option><option value="10">10 giây</option>
+    <option value="15">15 giây</option><option value="30">30 giây</option><option value="60">60 giây</option>
+  </select></label>
+  <p>AI ước đoán buồn ngủ khi cả hai mắt nhắm liên tục và mặt nhìn gần thẳng. Mở mắt hoặc bấm “Tôi đang thức” để đếm tiếp. Cúi viết hoặc khuất mắt không kích hoạt chế độ này.</p>
+  <p class="muted">Camera chỉ hoạt động khi cậu bật. AI xử lý trên thiết bị, không lưu hay gửi hình ảnh. Kính, góc máy và ánh sáng có thể ảnh hưởng đến kết quả.</p>
   <h3>Phím tắt</h3>
   <p>Q · Đếm xuôi &nbsp; E · Đếm ngược<br>Space hoặc Enter · Bắt đầu, tạm dừng, tiếp tục<br>R · Đặt lại &nbsp; F · Toàn màn hình</p>
   <div class="actions"><button class="primary" id="ok">Xong</button></div>`)
+ $('lookLink').onclick=appearance;$('zoneLink').onclick=zones;$('transferLink').onclick=transfer
+ $('sleepSec').value=cfg.sleepSec
+ $('sleepSec').onchange=()=>{
+   tick();cfg.sleepSec=Number($('sleepSec').value);save();ignoreUntil=0;prepareEyes();cameraUI();draw()
+ }
  const hint=()=>{
    $('hint').textContent=cfg.detection==='desk'
     ?'Để đầu và vai trong khung hình. Đồng hồ vẫn chạy khi cậu cúi viết, miễn là camera còn nhận ra người ở bàn.'
@@ -556,21 +937,25 @@ $('settings').onclick=()=>{
  $('ok').onclick=()=>dialog.close()
 }
 // Split elapsed time at the exact end of the grace period, even after a delayed tick.
-function advance(r,from,to,mode,cutoff){
- const delta=Math.max(0,to-from)
- if(r.paused||mode==='loading'){r.rest+=delta;return false}
- let counted=mode==='ready'?Math.max(0,Math.min(to,cutoff)-from):delta
- if(r.mode==='down'&&r.focus+counted>=r.duration*1000){
-  r.focus=r.duration*1000;return true
+function advance(r,from,to,mode,cutoff,sleeping=false){
+ if(to<=from)return false
+ if(r.paused||mode==='loading'){appendSpan(r,'rest',from,to);return false}
+ const limit=mode==='ready'?Math.max(from,Math.min(to,cutoff)):to
+ if(sleeping&&mode==='ready')appendSpan(r,'sleep',from,limit)
+ else{
+   const remaining=r.mode==='down'?Math.max(0,r.duration*1000-r.focus):Infinity
+   appendSpan(r,'focus',from,Math.min(limit,from+remaining))
+   if(limit-from>=remaining)return true
  }
- r.focus+=counted;r.away+=delta-counted
+ appendSpan(r,'away',limit,to)
  return false
 }
+
 function tick(){
  if(!run)return
  const now=Date.now(),from=stamp;stamp=now
  const cutoff=found?lastFresh+cfg.grace*1000:graceEnd()
- if(advance(run,from,now,cam,cutoff)){finish(true);return}
+ if(advance(run,from,now,cam,cutoff,asleep)){finish(true);return}
  if(now-checkpoint>=5000){write('current',run);checkpoint=now}
  draw()
 }
@@ -578,8 +963,8 @@ function watch(){clearInterval(interval);interval=setInterval(tick,300)}
 function play(){
  if(cfg.sound)enableSound()
  if(!run){
-   run={mode:cfg.mode,duration:cfg.duration,subject:cfg.subject,focus:0,away:0,rest:0,paused:false,start:Date.now()}
-   stamp=Date.now();watch()
+   run={mode:cfg.mode,duration:cfg.duration,subject:cfg.subject,spans:[],sleep:0,focus:0,away:0,rest:0,paused:false,start:Date.now()}
+   resetEyes();stamp=run.start;watch()
  }else{
    tick();if(!run)return
    run.paused=!run.paused
@@ -597,7 +982,7 @@ function finish(completed=false,discard=false){
  layout()
  if(discard){dialog.close();toast('Đã đặt lại đồng hồ');return}
  if(completed)beep(3)
- openPanel(completed?'Hết giờ!':'Đã kết thúc phiên','<div class="summary">'+fmt(record.focus)+'</div><p id="result"></p><div class="row">Vắng mặt <b>'+fmt(record.away)+'</b></div><div class="row">Tạm nghỉ <b>'+fmt(record.rest)+'</b></div><div class="actions"><button class="primary" id="done">'+(completed&&cfg.sound?'Tắt chuông và đóng':'Xong')+'</button></div>')
+ openPanel(completed?'Hết giờ!':'Đã kết thúc phiên','<div class="summary">'+fmt(record.focus)+'</div><p id="result"></p><div class="row">Vắng mặt <b>'+fmt(record.away)+'</b></div><div class="row">Tạm nghỉ <b>'+fmt(record.rest)+'</b></div>'+(record.sleep?'<div class="row">Nhắm mắt lâu <b>'+fmt(record.sleep)+'</b></div>':'')+'<div class="actions"><button class="primary" id="done">'+(completed&&cfg.sound?'Tắt chuông và đóng':'Xong')+'</button></div>')
  $('result').textContent=record.focus?'Đã lưu phiên học · '+record.subject:'Chưa có thời gian học để lưu.'
  $('done').onclick=()=>dialog.close()
 }
@@ -616,6 +1001,7 @@ const models=new Map()
 let confirmations=0,viewToken=0
 function clearPresence(){
   viewToken++
+  resetEyes();ignoreUntil=0
   found=false
   missed=null
   confirmations=0
@@ -632,12 +1018,15 @@ function cameraUI(){
  $('camera').setAttribute('aria-checked',active)
  $('camText').textContent=cam==='loading'?'Đang mở…':cam==='ready'?(cfg.detection==='desk'?'Học tại bàn':'Khuôn mặt'):'Đang tắt'
  $('monitor').hidden=cam!=='ready'||!showPreview
- $('cameraStatus').textContent=run?.paused?'Đang nghỉ':found?positiveLabel():confirmations?'Đang xác nhận…':cfg.detection==='desk'?'Chưa thấy người':'Chưa thấy mặt'
+ $('person').textContent=run?.paused?'Đang nghỉ':found?positiveLabel():confirmations?'Đang xác nhận…':cfg.detection==='desk'?'Chưa thấy người':'Chưa thấy mặt'
+ const eye=$('eyeInfo')
+ eye.hidden=!cfg.sleepSec||!!run?.paused||!found
+ eye.textContent=eye.hidden?'':eyeAvailable==='error'?'Không kiểm tra được mắt':eyeAvailable!=='ready'?'Đang tải AI mắt…':!run?'Kiểm tra mắt khi bắt đầu':asleep?'Đã tự dừng':eyeLabel==='closed'?'Đang nhắm mắt':eyeLabel==='open'?'Mắt mở':'Chưa thấy rõ mắt'
  $('preview').title=!active?'Bật camera':showPreview?'Ẩn khung hình':'Xem camera'
  $('preview').setAttribute('aria-label',$('preview').title)
 }
 function stopCamera(){
- generation++
+ generation++;eyeLoad++;eyeNet=null;eyeAvailable="off"
  clearTimeout(scanId)
  stream?.getTracks().forEach(t=>t.stop())
  stream=null;video.srcObject=null
@@ -687,6 +1076,7 @@ async function scan(key){
      tick()
      if(key!==generation)return
      observe(seen,Date.now())
+     checkEyes(Date.now())
      cam='ready'
      cameraUI()
      if(run)draw()
@@ -718,12 +1108,16 @@ async function startCamera(){
    const model=await loadModel(cfg.detection)
    if(generation!==key)return
    detector=model
+   prepareEyes()
    lastFrame=-1;lastFresh=Date.now()
    if(run?.paused||document.hidden){cam='ready';cameraUI()}
    scan(key)
  }catch{
    if(generation===key)failCamera(stream?'Không tải được AI. Kiểm tra mạng hoặc đổi chế độ nhận diện trong Cài đặt.':null)
  }finally{clearTimeout(timeout)}
+}
+$('awake').onclick=()=>{
+ tick();resetEyes();ignoreUntil=Date.now()+30000;cameraUI();draw()
 }
 $('camera').onclick=()=>{if(cam==='off')startCamera();else{tick();stopCamera()}}
 $('hideCam').onclick=()=>{showPreview=false;cameraUI()}
@@ -743,23 +1137,142 @@ document.addEventListener('keydown',e=>{
  if(Object.hasOwn(actions,k)){e.preventDefault();actions[k]()}
 })
 document.addEventListener('click',e=>{if(e.detail&&e.target.closest('button'))document.activeElement?.blur()})
-function stats(){
- const data=historyList()
- const days=Array.from({length:7},(_,i)=>{let date=new Date();date.setDate(date.getDate()-6+i);return{date,ms:data.filter(r=>sameDay(r.end,date)).reduce((t,r)=>t+r.focus,0)}})
- const max=Math.max(1,...days.map(d=>d.ms))
- openPanel('Thống kê học tập','<div class="summary">'+duration(days.reduce((t,d)=>t+d.ms,0))+'</div><p>7 ngày qua · Chỉ tính phiên đã lưu</p><div class="chart">'+days.map(d=>'<div class="bar" title="'+duration(d.ms)+'"><span>'+(d.ms&&d.ms<60000?'&lt;1':Math.floor(d.ms/60000))+'</span><div style="height:'+Math.round(94*d.ms/max)+'px"></div><span>'+d.date.getDate()+'/'+(1+d.date.getMonth())+'</span></div>').join('')+'</div><p>Đơn vị tính bằng phút. Phiên qua đêm được tính vào ngày kết thúc.</p><h3>Lịch sử theo môn</h3><div id="log"></div><p>Dữ liệu chỉ lưu trên trình duyệt này.</p>',true)
- if(!data.length)$('log').textContent='Chưa có phiên nào được lưu.'
- for(const r of data){
-   const row=document.createElement('div');row.className='row session'
-   const when=new Date(r.end).toLocaleString('vi-VN',{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'})
-   row.innerHTML='<div><span></span><small>'+when+' · Vắng '+fmt(r.away)+' · Nghỉ '+fmt(r.rest)+'</small></div><b>'+fmt(r.focus)+'</b>'
-   row.querySelector('span').textContent=r.subject;$('log').append(row)
+function stats(key=dayKey(Date.now())){
+ const today=dayKey(Date.now())
+ const tail=key>shiftDay(today,-7)?today:key
+ const records=historyList()
+ if(run)records.unshift(run)
+ const week=Array.from({length:7},(_,i)=>{
+   const d=shiftDay(tail,i-6),from=startOf(d),to=startOf(shiftDay(d,1))
+   const rows=[]
+   let ms=0
+   for(const r of records){
+     const part=sliceDay(r,from,to)
+     if(!part||!part.focus&&!part.away&&!part.sleep&&!part.rest)continue
+     rows.push({...part,active:r===run});ms+=part.focus
+   }
+   return {d,ms,rows,to}
+ })
+ const selected=week.find(d=>d.d===key)
+ const max=Math.max(1,...week.map(d=>d.ms))
+ const groups=new Map()
+ for(const row of selected.rows){
+   if(!groups.has(row.subject))groups.set(row.subject,{ms:0,items:[]})
+   const g=groups.get(row.subject);g.ms+=row.focus;g.items.push(row)
+ }
+ const short=k=>k.slice(5).split('-').reverse().join('/')
+ openPanel('Thống kê học tập',`
+ <div class="dateTools">
+   <button class="secondary" id="prevDay" aria-label="Ngày trước">‹</button>
+   <input id="pickDay" type="date" min="1970-01-01" max="${today}" value="${key}" aria-label="Ngày xem">
+   <button class="secondary" id="nextDay" aria-label="Ngày sau" ${key===today?'disabled':''}>›</button>
+   <button class="secondary" id="backToday">Hôm nay</button>
+ </div>
+ <div class="statSummary"><div><small id="dateInfo"></small><div class="summary" id="daySum">${fmt(selected.ms)}</div></div>
+ <div><small>7 ngày · ${short(week[0].d)} – ${short(tail)}</small><strong>${duration(week.reduce((s,d)=>s+d.ms,0))}</strong></div></div>
+ <div class="chart">${week.map(w=>`<button class="bar" data-day="${w.d}" aria-pressed="${key===w.d}" title="${short(w.d)} · ${fmt(w.ms)}"><span>${w.ms&&w.ms<60000?'&lt;1':Math.floor(w.ms/60000)}</span><span class="column" style="height:${Math.round(80*w.ms/max)}px"></span><span>${short(w.d)}</span></button>`).join('')}</div>
+ <p class="muted">Số phút học mỗi ngày · Chọn cột để xem chi tiết.</p>
+ <h3>Từng môn trong ngày</h3><div id="log"></div>
+ <p class="muted" id="statsNote"></p>
+ <button class="secondary" id="transfer">Chuyển lịch sử sang thiết bị hoặc trang khác</button>`,true)
+ $('dateInfo').textContent=(key===today?'Hôm nay':short(key))+' · '+zoneCaption
+ $('prevDay').disabled=key<='1970-01-01'
+ $('prevDay').onclick=()=>stats(shiftDay(key,-1))
+ $('nextDay').onclick=()=>stats(shiftDay(key,1))
+ $('backToday').onclick=()=>stats()
+ $('pickDay').onchange=e=>{if(e.target.value&&e.target.validity.valid)stats(e.target.value)}
+ content.querySelectorAll('[data-day]').forEach(b=>b.onclick=()=>stats(b.dataset.day))
+ if(!groups.size)$('log').textContent='Chưa có phiên học trong ngày này.'
+ for(const [subject,g] of [...groups].sort((a,b)=>b[1].ms-a[1].ms)){
+   const el=document.createElement('details')
+   el.className='group'
+   el.innerHTML=`<summary><div class="row"><strong></strong><small>${g.items.length} phiên</small><b>${fmt(g.ms)}</b>${icon('chevron',17)}</div>
+    <div class="progress"><div style="width:${100*g.ms/Math.max(1,selected.ms)}%"></div></div></summary>`
+   el.querySelector('strong').textContent=subject
+   for(const r of g.items){
+     const row=document.createElement('div');row.className='row session'
+     const until=r.end??Date.now()
+     const when=clockFormat.format(r.start)+' – '+(until===selected.to?'24:00:00':clockFormat.format(until))
+     row.innerHTML=`<div>${when}${r.active?' · Phiên hiện tại':''}
+       <small>Vắng ${fmt(r.away)} · Nghỉ ${fmt(r.rest)}${r.sleep?' · Nhắm mắt '+fmt(r.sleep):''}</small></div><b>${fmt(r.focus)}</b>`
+     el.append(row)
+   }
+   $('log').append(el)
+ }
+ $('statsNote').textContent='Mở từng môn để xem các phiên. '+(selected.rows.some(r=>r.active)?'Đã tính phiên hiện tại đến lúc mở bảng. ':'')+
+  (selected.rows.some(r=>!r.spans)?'Phiên cũ được tính vào ngày kết thúc. ':'')+'Lịch sử lưu trên trình duyệt này.'
+ $('transfer').onclick=transfer
+}
+// Validate a whole backup before a single atomic write. Never overwrite an
+// existing record when importing the same file twice.
+function checkedRecord(r){
+ const time=n=>Number.isSafeInteger(n)&&n>=0&&n<=8640000000000000
+ if(!r||!['up','down'].includes(r.mode)||!time(r.start)||!time(r.end)||r.end<r.start||r.end>253402300799999||
+    typeof r.subject!=='string'||!r.subject.trim()||r.subject.length>80||!time(r.duration)||
+    ![r.focus,r.away,r.rest,r.sleep??0].every(time))throw Error()
+ const item={subject:r.subject,mode:r.mode,start:r.start,end:r.end,duration:r.duration,focus:r.focus,away:r.away,rest:r.rest,sleep:r.sleep||0}
+ if(r.spans){
+   if(!Array.isArray(r.spans))throw Error()
+   let last=r.start
+   const totals={focus:0,away:0,rest:0,sleep:0}
+   item.spans=r.spans.map(entry=>{
+     if(!Array.isArray(entry))throw Error()
+     const [a,b,type]=entry
+     if(!time(a)||!time(b)||a<last||b<=a||b>r.end||typeof type!=='string'||!Object.hasOwn(totals,type))throw Error()
+     totals[type]+=b-a;last=b
+     return [a,b,type]
+   })
+   if(Object.keys(totals).some(k=>totals[k]!==item[k]))throw Error()
+ }
+ return item
+}
+function transfer(){
+ openPanel('Chuyển lịch sử',`<p>Ở trang cũ, kết thúc và lưu phiên đang học rồi xuất tệp. Mở trang mới và nhập tệp đó để gộp các phiên đã lưu.</p>
+ <button class="secondary" id="exportData">Xuất lịch sử (${historyList().length} phiên)</button>
+ <h3>Nhập từ tệp JSON</h3><input type="file" id="importData" accept=".json,application/json" aria-label="Tệp lịch sử">
+ <p class="muted">Giữ các phiên hiện có, bỏ qua phiên trùng. Tệp chỉ chứa lịch sử đã lưu, không có hình ảnh hay cài đặt.</p>
+ <div role="status" id="importStatus"></div><div class="actions"><button id="showStats" class="primary">Xem thống kê</button></div>`)
+ $('showStats').onclick=()=>stats()
+ $('exportData').disabled=!historyList().length
+ $('exportData').onclick=()=>{
+   const a=document.createElement('a')
+   a.href=URL.createObjectURL(new Blob([JSON.stringify({format:'focus-history-1',sessions:historyList()})],{type:'application/json'}))
+   a.download='focus-tracker-'+dayKey(Date.now())+'.json';a.click()
+   setTimeout(()=>URL.revokeObjectURL(a.href),10000)
+ }
+ $('importData').onchange=async e=>{
+   const file=e.target.files[0],msg=$('importStatus')
+   if(!file)return
+   try{
+     if(file.size>10*1024*1024)throw Error()
+     const data=JSON.parse(await file.text())
+     if(data.format!=='focus-history-1'||!Array.isArray(data.sessions))throw Error()
+     const entries=data.sessions.map(checkedRecord)
+     const records=historyList(),before=records.length
+     const ids=new Set(records.map(r=>r.start+'-'+r.end))
+     for(const item of entries){
+       const key=item.start+'-'+item.end
+       if(ids.has(key))continue
+       records.push(item);ids.add(key)
+     }
+     records.sort((a,b)=>b.end-a.end)
+     try{localStorage.setItem(prefix+'history',JSON.stringify(records))}
+     catch{msg.textContent='Không đủ chỗ lưu. Lịch sử cũ vẫn được giữ.';return}
+     todayTotal();refreshToday()
+     msg.textContent='Đã thêm '+(records.length-before)+' phiên. Tổng cộng '+records.length+' phiên.'
+   }catch{msg.textContent='Tệp không hợp lệ. Hãy chọn tệp JSON do Focus Tracker xuất.'}
+   e.target.value=''
  }
 }
-$('stats').onclick=$('today').onclick=stats
-todayTotal()
+
+$('stats').onclick=$('today').onclick=()=>stats()
+$('look').onclick=appearance;$('zone').onclick=zones
+makeZone(cfg.zone);todayTotal();wallClock();applyLook()
+setInterval(wallClock,1000)
+
 if(run){run.paused=true;stamp=Date.now();watch();toast('Đã khôi phục phiên tạm dừng. Bật lại camera nếu cần.')}
 layout();cameraUI()
+
 
 </script>
 </body></html>
