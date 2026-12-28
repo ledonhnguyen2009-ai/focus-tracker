@@ -285,10 +285,10 @@ label input{width:100%;margin-top:8px}
 #now{line-height:1.3}
 dialog:has(#studio){width:min(930px,95vw);max-height:95dvh;overflow:hidden;padding:20px 24px 18px}
 dialog:has(#studio) .title{margin-bottom:14px}
-#studio{height:min(566px,95dvh - 171px);min-height:0;display:grid;grid-template-columns:minmax(0,.89fr) minmax(0,1.11fr);grid-template-rows:auto minmax(0,1fr);column-gap:24px}
+#studio{height:min(626px,95dvh - 111px);min-height:0;display:grid;grid-template-columns:minmax(0,.89fr) minmax(0,1.11fr);grid-template-rows:auto minmax(0,1fr);column-gap:24px}
 #studio button,#studio summary{touch-action:manipulation}
-.studioPreview{min-height:0;min-width:0;grid-row:1/3;background:#0d12274f;border:1px solid #ffffff10;border-radius:20px;padding:14px;overflow:auto;scrollbar-width:thin}
-.previewWrap{width:100%;display:flex;align-items:center;justify-content:center}
+.studioPreview{display:flex;flex-direction:column;min-height:0;min-width:0;grid-row:1/3;background:#0d12274f;border:1px solid #ffffff10;border-radius:20px;padding:14px;overflow:auto;scrollbar-width:thin}
+.previewWrap{flex:none;width:100%;display:flex;align-items:center;justify-content:center}
 #wallFrame{position:relative;isolation:isolate;overflow:hidden;aspect-ratio:var(--ratio);width:min(100%,calc(232px * var(--ratio)));border-radius:12px;user-select:none;container-type:inline-size;-webkit-user-select:none;background:#161e3d}
 #wallFrame.canMove{cursor:grab;touch-action:none}
 #wallFrame.canMove:active{cursor:grabbing}
@@ -349,13 +349,30 @@ dialog:has(#studio) .title{margin-bottom:14px}
 #fontGrid .chosen span{color:var(--accent);padding-right:15px}
 #fontGrid strong{font:500 1.8rem/1.25 var(--sample)}
 #fontGrid small{font:500 .91rem/1.3 var(--sample);color:#dddfe9}
-.studioActions{border-top:1px solid #ffffff17;margin-top:14px;padding-top:13px;justify-content:space-between}
-.studioActions button{padding:10px 22px;font-size:.92rem}
+.studioActions{display:flex;align-items:center;flex-wrap:wrap;gap:8px;margin-top:auto;padding-top:12px;border-top:1px solid #ffffff17}
+.studioActions button{padding:9px 14px;min-height:40px;font-size:.87rem;gap:7px}
+#doneLook{min-width:86px}
+#cancelLook{margin-left:auto;color:var(--soft)}
+#cancelLook:hover,#defaultLook:hover{color:var(--accent)}
+#defaultLook{font-size:.84rem;color:var(--soft);margin:12px 0;padding:8px 0;gap:7px}
+#studio #lookError{flex-basis:100%;margin:0;color:#ffbca6}
+#studio #lookError:empty{display:none}
+#adjustment{padding-bottom:7px}
+@media(min-width:761px) and (max-width:875px){
+ .studioActions{gap:4px}
+ .studioActions button{padding-inline:10px;gap:5px;font-size:.82rem}
+ #doneLook{min-width:70px}
+}
+@media(min-width:761px) and (max-height:760px){
+ #wallFrame{width:min(100%,calc(clamp(90px,95dvh - 535px,205px) * var(--ratio)))}
+ #studio .row,#studio .tweak{margin:8px 0}
+ .wallName{margin-top:12px}
+}
 @media(max-width:760px){
  dialog:has(#studio){width:min(510px,96vw);padding:13px 14px}
  dialog:has(#studio) .title{margin:-4px 0 6px}
- #studio{height:calc(94dvh - 132px);grid-template-columns:100%;grid-template-rows:auto auto minmax(0,1fr);row-gap:10px}
- .studioPreview{grid-row:1;display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;padding:9px 12px;gap:12px;border-radius:14px;max-height:32dvh}
+ #studio{height:calc(94dvh - 74px);grid-template-columns:100%;grid-template-rows:auto auto minmax(0,1fr);row-gap:10px}
+ .studioPreview{grid-row:1;display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;padding:9px 12px;gap:8px 12px;border-radius:14px;max-height:max(255px,36dvh)}
  .previewWrap{width:clamp(76px,23vw,124px)}
  #wallFrame{width:min(100%,calc(152px * var(--ratio)));border-radius:8px}
  .wallName{margin:0}
@@ -383,8 +400,11 @@ dialog:has(#studio) .title{margin-bottom:14px}
  #fontGrid span{font-size:.72rem}
  #fontGrid small{font-size:.83rem}
  #fontGrid .chosen:after{width:16px;height:16px;top:7px;right:5px;font-size:.65rem}
- .studioActions{margin-top:9px;padding-top:10px}
- .studioActions button{font-size:.87rem;padding:9px 18px}
+ #adjustment{padding-bottom:0}
+ .studioActions{grid-column:1/-1;margin:0;padding-top:8px;gap:5px}
+ .studioActions button{font-size:.8rem;min-height:36px;padding:7px 11px;gap:5px}
+ #doneLook{min-width:70px}
+ #defaultLook{font-size:.8rem}
  .fontEverywhere #camera{gap:2px}
  .fontEverywhere #choices button{padding:0 7px;font-size:.78rem}
  .fontEverywhere .dock small{font-size:.71rem}
@@ -395,7 +415,7 @@ dialog:has(#studio) .title{margin-bottom:14px}
 }
 @media(max-height:600px){
  dialog:has(#studio){overflow:auto}
- #studio{min-height:415px}
+ #studio{min-height:480px}
  .studioPreview{max-height:unset}
 }
 @media(max-width:355px){
@@ -403,7 +423,7 @@ dialog:has(#studio) .title{margin-bottom:14px}
  .previewWrap{width:62px}
  #fontGrid span{font-size:.65rem}
  #fontGrid strong{font-size:1.35rem}
- #studio .tweak{grid-template-columns:59px minmax(0,1fr) 32px}
+ #studio .tweak{grid-template-columns:64px minmax(0,1fr) 34px;font-size:.74rem}
  .fontEverywhere #choices button{padding-inline:4px;font-size:.72rem}
  .fontEverywhere #modes button{padding-inline:7px}
  .fontEverywhere .brand{font-size:.87rem}
@@ -420,6 +440,7 @@ dialog:has(#studio) .title{margin-bottom:14px}
  #studio #cropHint{margin:3px 0;display:block;font-size:.73rem}
  #studio #fontPanel .useFont{margin:13px 3px}
  #studio #contrast{font-size:.73rem}
+ #studio #lookError{font-size:.74rem}
 }
 /* Shared sound controls and independent event previews */
 dialog:has(#soundPanel){width:min(570px,95vw);padding:21px 24px 22px;max-height:93dvh}
@@ -1009,7 +1030,35 @@ const fontList=new Map()
 for(const [group,{faces}] of Object.entries(fontGroups)){
  for(const [key,name] of faces)fontList.set(key,{group,name})
 }
-const currentFont=()=>fontList.has(cfg.font)?cfg.font:'default'
+// Only the appearance fields are staged. A timer or audio change can still
+// save cfg without persisting an unfinished crop or overwriting a new setting.
+const photoDefaults={fit:'cover',dim:33,rotate:0}
+const lookDefaults={look:'lake',bg:'',ink:'',wall:'',font:'default',allText:false,...photoDefaults}
+let design=cfg
+function beginDesign(){
+ design={poses:{...cfg.poses}}
+ for(const [key,value] of Object.entries(lookDefaults))design[key]=cfg[key]??value
+}
+function discardDesign(){
+ if(design===cfg)return
+ design=cfg
+ applyLook()
+}
+function saveDesign(){
+ if(design===cfg)return
+ try{localStorage.setItem(prefix+'settings',JSON.stringify({...cfg,...design}))}
+ catch{
+   $('lookError').textContent='Chưa lưu được. Hãy kiểm tra dung lượng và quyền lưu dữ liệu của trình duyệt.'
+   $('lookError').scrollIntoView({block:'nearest'})
+   return
+ }
+ Object.assign(cfg,design)
+ design=cfg
+ scheduleWalls()
+ dialog.close()
+ toast('Đã lưu giao diện')
+}
+const currentFont=()=>fontList.has(design.font)?design.font:'default'
 const family=key=>'"'+fontList.get(key).name+'","Be Vietnam Pro",Arial,sans-serif'
 function loadFonts(group){
  const id='studioFonts-'+group
@@ -1072,13 +1121,13 @@ async function resizeUpload(file){
 }
 const bound=(v,min,max)=>Math.min(max,Math.max(min,v))
 function currentPose(){
- return cfg.poses?.[cfg.wall]||{x:50,y:50,zoom:100}
+ return design.poses?.[design.wall]||{x:50,y:50,zoom:100}
 }
 function crop(img){
  const p=currentPose()
- img.style.objectFit=cfg.fit==='contain'?'contain':'cover'
+ img.style.objectFit=design.fit==='contain'?'contain':'cover'
  img.style.objectPosition=img.style.transformOrigin=p.x+'% '+p.y+'%'
- img.style.transform='scale('+(cfg.fit==='contain'?1:p.zoom/100)+')'
+ img.style.transform='scale('+(design.fit==='contain'?1:p.zoom/100)+')'
 }
 function showPhoto(img,url){
  if(url&&img.getAttribute('src')!==url)img.src=url
@@ -1087,11 +1136,11 @@ function showPhoto(img,url){
  if(url)crop(img)
 }
 function styleValues(){
- const [,ink,accent,base,filter]=looks[cfg.look]||looks.lake
- const url=photoURL(cfg.wall)
+ const [,ink,accent,base,filter]=looks[design.look]||looks.lake
+ const url=photoURL(design.wall)
  return {
-   url,filter,accent,color:cfg.ink||(url?'#fff9f3':ink),bg:url?'#101528':cfg.bg||base,
-   flat:!url&&(!!cfg.bg||['ink','paper'].includes(cfg.look))
+   url,filter,accent,color:design.ink||(url?'#fff9f3':ink),bg:url?'#101528':design.bg||base,
+   flat:!url&&(!!design.bg||['ink','paper'].includes(design.look))
  }
 }
 function applyLook(){
@@ -1103,13 +1152,13 @@ function applyLook(){
  $('time').classList.toggle('wideDigits',font==='playpen'||font==='dancing')
  root.style.setProperty('--ink',color)
  root.style.setProperty('--accent',accent)
- root.style.setProperty('--dim',(cfg.dim??33)/100)
+ root.style.setProperty('--dim',(design.dim??33)/100)
  root.style.backgroundColor=bg
  document.querySelector('meta[name=theme-color]').content=bg
  root.classList.toggle('light',flat&&luminance(bg)>.35)
  root.classList.toggle('darkInk',luminance(color)<.37)
  root.classList.toggle('photoOn',!!url)
- root.classList.toggle('fontEverywhere',!!cfg.allText)
+ root.classList.toggle('fontEverywhere',!!design.allText)
  canvas.style.filter=filter
  canvas.style.visibility=flat||url?'hidden':'visible'
  $('backdrop').hidden=!url
@@ -1117,31 +1166,33 @@ function applyLook(){
 }
 function choosePhoto(id){
  if(!photoURL(id))return
- cfg.wall=id;cfg.bg=''
- if(!cfg.poses)cfg.poses={}
- applyLook();save()
+ design.wall=id;design.bg=''
+ if(!design.poses)design.poses={}
+ applyLook()
+ if(design===cfg)save()
 }
 let rotateHandle
 function nextWall(){
  const sources=localPhotos.size>1?[...localPhotos.keys()]:[...localPhotos.keys(),...Object.keys(wallpapers)]
- choosePhoto(sources[(sources.indexOf(cfg.wall)+1)%sources.length])
+ choosePhoto(sources[(sources.indexOf(design.wall)+1)%sources.length])
 }
 function scheduleWalls(){
  clearInterval(rotateHandle)
  if(cfg.rotate)rotateHandle=setInterval(()=>{
-   if(!document.hidden&&!(dialog.open&&$('studio')))nextWall()
+   if(!document.hidden&&design===cfg)nextWall()
  },cfg.rotate*60000)
 }
 function restoreAppearance(){
  applyLook()
  albumReady.then(()=>{
-   if(cfg.wall&&localPhotos.has(cfg.wall))applyLook()
+   if(design.wall&&localPhotos.has(design.wall))applyLook()
    scheduleWalls()
  })
 }
 $('wallImage').onerror=()=>{
- if(!cfg.wall)return
- cfg.wall='';applyLook();save()
+ if(!design.wall)return
+ design.wall='';applyLook()
+ if(design===cfg)save()
  const msg='Không tải được ảnh. Đã trở về nền mặc định của giao diện.'
  if(dialog.open&&$('studio')){$('photoNote').textContent=msg;refreshStudio()}
  else toast(msg)
@@ -1167,12 +1218,13 @@ function updatePreview(){
    mini.style.filter=filter
  }
  showPhoto($('miniPhoto'),url)
- const canMove=!!url&&cfg.fit!=='contain'
+ const canMove=!!url&&design.fit!=='contain'
  frame.classList.toggle('canMove',canMove)
  frame.tabIndex=canMove?0:-1
  $('cropHint').hidden=!canMove
  $('adjust').hidden=!url
- $('previewName').textContent=wallpapers[cfg.wall]||(url?'Ảnh của tôi':cfg.bg?'Nền trơn':looks[cfg.look][0])
+ $('resetPhoto').hidden=!url
+ $('previewName').textContent=wallpapers[design.wall]||(url?'Ảnh của tôi':design.bg?'Nền trơn':looks[design.look][0])
  $('miniSubject').textContent=run?.subject||cfg.subject
  previewClock()
 }
@@ -1181,32 +1233,32 @@ function refreshStudio(){
  const {bg,color,url}=styleValues()
  for(const b of content.querySelectorAll('[data-col]'))select(b,b.dataset.col===color)
  $('bg').value=bg;$('ink').value=color
- $('fit').value=cfg.fit||'cover'
- $('rotate').value=cfg.rotate||0
- $('allText').checked=!!cfg.allText
+ $('fit').value=design.fit||'cover'
+ $('rotate').value=design.rotate||0
+ $('allText').checked=!!design.allText
  $('zoom').value=currentPose().zoom
- $('zoom').disabled=cfg.fit==='contain'
- $('dim').value=cfg.dim??33
+ $('zoom').disabled=design.fit==='contain'
+ $('dim').value=design.dim??33
  $('dimValue').textContent=$('dim').value+'%'
- $('zoomValue').textContent=cfg.fit==='contain'?'—':$('zoom').value+'%'
- for(const b of content.querySelectorAll('button[data-look]'))select(b,!cfg.wall&&!cfg.bg&&b.dataset.look===cfg.look)
- for(const b of content.querySelectorAll('button[data-wall]'))select(b,b.dataset.wall===cfg.wall)
+ $('zoomValue').textContent=design.fit==='contain'?'—':$('zoom').value+'%'
+ for(const b of content.querySelectorAll('button[data-look]'))select(b,!design.wall&&!design.bg&&b.dataset.look===design.look)
+ for(const b of content.querySelectorAll('button[data-wall]'))select(b,b.dataset.wall===design.wall)
  for(const b of content.querySelectorAll('button[data-font]'))select(b,b.dataset.font===currentFont())
  const a=luminance(bg),b=luminance(color)
  $('contrast').textContent=!url&&(Math.max(a,b)+.05)/(Math.min(a,b)+.05)<3?'Màu chữ và nền gần nhau, hãy chọn màu dễ đọc hơn.':''
- $('removePhoto').hidden=!localPhotos.has(cfg.wall)
+ $('removePhoto').hidden=!localPhotos.has(design.wall)
  $('rotationHint').textContent=localPhotos.size>1?'Luân phiên các ảnh của cậu.':'Luân phiên ảnh của cậu và ảnh gợi ý.'
  updatePreview()
 }
 function changeDesign(){
- applyLook();refreshStudio();save()
+ applyLook();refreshStudio()
 }
 function movePhoto(){
  const frame=$('wallFrame'),img=$('miniPhoto')
  let drag
  function setPosition(x,y){
-   cfg.poses??={}
-   cfg.poses[cfg.wall]={...currentPose(),x:bound(x,0,100),y:bound(y,0,100)}
+   design.poses??={}
+   design.poses[design.wall]={...currentPose(),x:bound(x,0,100),y:bound(y,0,100)}
    crop(img);crop($('wallImage'))
  }
  frame.onpointerdown=e=>{
@@ -1220,26 +1272,26 @@ function movePhoto(){
    const {pose,x,y,dx,dy}=drag
    setPosition(dx>1?pose.x-(e.clientX-x)*100/dx:pose.x,dy>1?pose.y-(e.clientY-y)*100/dy:pose.y)
  }
- frame.onlostpointercapture=()=>{if(drag){save();drag=null}}
+ frame.onlostpointercapture=()=>{drag=null}
  frame.onkeydown=e=>{
    if(!frame.classList.contains('canMove')||!e.key.startsWith('Arrow'))return
    e.preventDefault()
    const {x,y}=currentPose()
-   setPosition(x+({ArrowLeft:-4,ArrowRight:4}[e.key]||0),y+({ArrowUp:-4,ArrowDown:4}[e.key]||0));save()
+   setPosition(x+({ArrowLeft:-4,ArrowRight:4}[e.key]||0),y+({ArrowUp:-4,ArrowDown:4}[e.key]||0))
  }
 }
 function fillMine(){
  if(!$('mine'))return
  $('mine').replaceChildren()
  $('mineSection').hidden=!localPhotos.size
- $('removePhoto').hidden=!localPhotos.has(cfg.wall)
+ $('removePhoto').hidden=!localPhotos.has(design.wall)
  let i=0
  for(const [id,url] of localPhotos){
    const btn=document.createElement('button')
    btn.className='wallChoice';btn.dataset.wall=id
    btn.innerHTML='<img alt="" loading="lazy"><span>Ảnh '+(++i)+'</span>'
    btn.querySelector('img').src=url
-   btn.onclick=()=>{choosePhoto(id);refreshStudio();scheduleWalls()}
+   btn.onclick=()=>{choosePhoto(id);refreshStudio()}
    $('mine').append(btn)
  }
 }
@@ -1267,8 +1319,8 @@ async function importPhotos(files){
      count++
    }
    if(selected){
-     if(panel===$('studio'))choosePhoto(selected)
-     if(dialog.open&&$('studio')){fillMine();refreshStudio();scheduleWalls()}
+     if(dialog.open&&panel===$('studio'))choosePhoto(selected)
+     if(dialog.open&&$('studio')){fillMine();refreshStudio()}
    }
    say([count?'Đã lưu '+count+' ảnh trên thiết bị này.':'',error].join(' ').trim())
  }finally{addingPhotos=false}
@@ -1281,15 +1333,21 @@ function setupUploads(){
  drop.ondragleave=()=>drop.classList.remove('drag')
  drop.ondrop=e=>{e.preventDefault();drop.classList.remove('drag');importPhotos(Array.from(e.dataTransfer.files))}
  $('removePhoto').onclick=async()=>{
-   const id=cfg.wall,url=localPhotos.get(id)
+   const id=design.wall,url=localPhotos.get(id)
    if(!url||!confirm('Xóa ảnh khỏi Focus Tracker trên trình duyệt này? Ảnh gốc vẫn ở thiết bị của cậu.'))return
    try{await albumOp('delete',id)}
-   catch{$('photoNote').textContent='Chưa xóa được ảnh. Thử lại sau.';return}
+   catch{if($('photoNote'))$('photoNote').textContent='Chưa xóa được ảnh. Thử lại sau.';return}
    localPhotos.delete(id);URL.revokeObjectURL(url)
-   if(cfg.poses)delete cfg.poses[id]
-   if(cfg.wall===id){cfg.wall='';cfg.rotate=0;scheduleWalls()}
-   fillMine();changeDesign()
-   $('photoNote').textContent='Đã xóa ảnh khỏi bộ sưu tập.'
+   // Deletion from the album is already confirmed and cannot be undone by Cancel.
+   for(const state of new Set([cfg,design])){
+     if(state.poses)delete state.poses[id]
+     if(state.wall===id){state.wall='';state.rotate=0}
+   }
+   save();scheduleWalls();applyLook()
+   if(dialog.open&&$('studio')){
+     fillMine();refreshStudio()
+     $('photoNote').textContent='Đã xóa ảnh khỏi bộ sưu tập.'
+   }
  }
  albumReady.then(()=>{if(dialog.open&&$('studio')){fillMine();refreshStudio()}})
 }
@@ -1315,6 +1373,12 @@ function appearance(){
     <p class="muted" id="rotationHint"></p>
     <p id="contrast" role="status" class="muted"></p>
    </div>
+   <div class="studioActions">
+    <p role="alert" id="lookError" class="muted"></p>
+    <button type="button" id="resetPhoto" class="secondary" title="Đặt lại khung ảnh, thu phóng, độ tối và tự đổi ảnh" hidden>${icon('reset',16)}Mặc định</button>
+    <button type="button" id="cancelLook">Hủy</button>
+    <button type="button" id="doneLook" class="primary">Lưu</button>
+   </div>
   </section>
   <div id="studioTabs"><button id="wallTab" aria-controls="wallPanel">${icon('photo',18)}Hình nền</button><button id="fontTab" aria-controls="fontPanel"><b>Aa</b>Phông chữ</button></div>
   <div id="studioScroll">
@@ -1327,6 +1391,7 @@ function appearance(){
     <div class="wallGrid" id="suggested"></div>
     <h3>Giao diện có sẵn</h3><div class="themes" id="themes"></div>
     <label class="row colorLine">Nền trơn<input type="color" id="bg" aria-label="Màu nền trơn"></label>
+    <button type="button" id="defaultLook">${icon('reset',16)}Đặt lại toàn bộ giao diện</button>
     <p class="muted">Ảnh gợi ý từ <a href="https://unsplash.com/" target="_blank" rel="noopener noreferrer">Unsplash</a>.</p>
    </section>
    <section id="fontPanel" hidden>
@@ -1337,8 +1402,8 @@ function appearance(){
     <div id="fontGrid"></div>
    </section>
   </div>
- </div>
- <div class="actions studioActions"><button class="secondary" id="defaultLook">Mặc định</button><button id="doneLook" class="primary">Xong</button></div>`,true)
+ </div>`,true)
+ beginDesign()
  function switchTab(font){
    select($('wallTab'),!font);select($('fontTab'),font)
    if(font)showFontGroup(fontList.get(currentFont()).group)
@@ -1353,14 +1418,14 @@ function appearance(){
    b.type='button';b.className='wallChoice';b.dataset.wall=key
    b.style.backgroundPosition=(i%3)*50+'% '+Math.floor(i/3)*50+'%'
    b.innerHTML='<span>'+name+'</span>'
-   b.onclick=()=>{choosePhoto(key);refreshStudio();scheduleWalls()}
+   b.onclick=()=>{choosePhoto(key);refreshStudio()}
    $('suggested').append(b)
  }
  for(const [id,[title,ink,,base,filter]] of Object.entries(looks)){
    const btn=document.createElement('button');btn.dataset.look=id
    btn.innerHTML=`<span class="sample" style="background:${base};color:${ink}">${['paper','ink'].includes(id)?'Aa':'<canvas width="216" height="132" class="miniScene" style="filter:'+filter+'"></canvas>'}</span>${title}`
    btn.querySelector('canvas')?.getContext('2d').drawImage($('scene'),0,0,216,132)
-   btn.onclick=()=>{Object.assign(cfg,{look:id,wall:'',bg:'',ink:'',rotate:0});scheduleWalls();changeDesign()}
+   btn.onclick=()=>{Object.assign(design,{look:id,wall:'',bg:'',ink:'',rotate:0});changeDesign()}
    $('themes').append(btn)
  }
  function showFontGroup(group){
@@ -1379,33 +1444,39 @@ function appearance(){
    const b=document.createElement('button');b.dataset.font=key
    b.innerHTML='<span>'+name+'</span><strong>01:25:30</strong><small>Góc học tập</small>'
    b.style.setProperty('--sample',family(key))
-   b.onclick=()=>{cfg.font=key;changeDesign()}
+   b.onclick=()=>{design.font=key;changeDesign()}
    $('fontGrid').append(b)
  }
  for(const col of ['#fff9f3','#ffcfaa','#fbe893','#a4efd6','#b0d9ff','#d4c1ff','#ffbcd6','#242e4b','#111111']){
    const b=document.createElement('button');b.title=col;b.setAttribute('aria-label','Màu chữ '+col)
-   b.dataset.col=col;b.style.backgroundColor=col;b.onclick=()=>{cfg.ink=col;changeDesign()}
+   b.dataset.col=col;b.style.backgroundColor=col;b.onclick=()=>{design.ink=col;changeDesign()}
    $('swatches').append(b)
  }
- $('ink').oninput=e=>{cfg.ink=e.target.value;changeDesign()}
- $('bg').oninput=e=>{cfg.wall='';cfg.bg=e.target.value;cfg.rotate=0;scheduleWalls();changeDesign()}
- $('allText').onchange=e=>{cfg.allText=e.target.checked;changeDesign()}
- $('fit').onchange=e=>{cfg.fit=e.target.value;changeDesign()}
- $('dim').oninput=e=>{cfg.dim=Number(e.target.value);changeDesign()}
- $('zoom').oninput=e=>{cfg.poses??={};cfg.poses[cfg.wall]={...currentPose(),zoom:Number(e.target.value)};changeDesign()}
+ $('ink').oninput=e=>{design.ink=e.target.value;changeDesign()}
+ $('bg').oninput=e=>{design.wall='';design.bg=e.target.value;design.rotate=0;changeDesign()}
+ $('allText').onchange=e=>{design.allText=e.target.checked;changeDesign()}
+ $('fit').onchange=e=>{design.fit=e.target.value;changeDesign()}
+ $('dim').oninput=e=>{design.dim=Number(e.target.value);changeDesign()}
+ $('zoom').oninput=e=>{design.poses??={};design.poses[design.wall]={...currentPose(),zoom:Number(e.target.value)};changeDesign()}
  $('rotate').onchange=e=>{
-   cfg.rotate=Number(e.target.value)
-   if(cfg.rotate&&!cfg.wall)nextWall()
-   scheduleWalls();changeDesign()
+   design.rotate=Number(e.target.value)
+   if(design.rotate&&!design.wall)nextWall()
+   changeDesign()
  }
- $('nextWall').onclick=()=>{nextWall();refreshStudio();scheduleWalls()}
+ $('nextWall').onclick=()=>{nextWall();refreshStudio()}
  $('defaultLook').onclick=()=>{
-   Object.assign(cfg,{look:'lake',bg:'',ink:'',wall:'',dim:33,fit:'cover',font:'default',allText:false,rotate:0,poses:{}})
+   Object.assign(design,lookDefaults,{poses:{}})
    if(!$('fontPanel').hidden)showFontGroup(fontList.get(currentFont()).group)
-   scheduleWalls();changeDesign()
+   changeDesign()
    $('studioScroll').scrollTop=0
  }
- $('doneLook').onclick=()=>dialog.close()
+ $('resetPhoto').onclick=()=>{
+   Object.assign(design,photoDefaults)
+   delete design.poses[design.wall]
+   changeDesign()
+ }
+ $('cancelLook').onclick=()=>dialog.close()
+ $('doneLook').onclick=saveDesign
  setupUploads();movePhoto();refreshStudio()
 }
 let previewResize
@@ -1884,13 +1955,15 @@ function soundPanel(){
 $('sound').onclick=soundPanel
 
 function openPanel(title,html,wide=false){
+ // The end-of-session panel can replace the studio without a close event.
+ discardDesign()
  $('heading').textContent=title;content.innerHTML=html;dialog.classList.toggle('wide',wide)
  if(!dialog.open)dialog.showModal()
  dialog.scrollTop=0
 }
 $('close').onclick=()=>dialog.close()
 dialog.onclick=e=>{if(e.target===dialog){let r=dialog.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)dialog.close()}}
-dialog.onclose=()=>{if(dialog.open)return;if($('soundPanel'))stopPreviews();if($('done'))stopAlert();if(document.activeElement?.tagName==='BUTTON')document.activeElement.blur()}
+dialog.onclose=()=>{if(dialog.open)return;discardDesign();if($('soundPanel'))stopPreviews();if($('done'))stopAlert();if(document.activeElement?.tagName==='BUTTON')document.activeElement.blur()}
 function select(el,value){el.classList.toggle('chosen',value);el.setAttribute('aria-pressed',value)}
 function layout(){
  const active=!!run
